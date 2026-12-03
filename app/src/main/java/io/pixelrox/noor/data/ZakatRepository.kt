@@ -4,10 +4,12 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import io.pixelrox.noor.data.model.ZakatRecord
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 
 private val Context.zakatDataStore: DataStore<Preferences> by preferencesDataStore(
@@ -35,11 +37,15 @@ class ZakatRepository(context: Context) {
         private const val MAX_HISTORY = 50
     }
 
-    val history: Flow<List<ZakatRecord>> = dataStore.data.map { prefs ->
-        (prefs[Keys.RECORDS].orEmpty())
-            .mapNotNull { parse(it) }
-            .sortedByDescending { it.timestampMillis }
-    }
+    val history: Flow<List<ZakatRecord>> = dataStore.data
+        // A damaged history file must show an empty list, never crash
+        // the screen (or the Calculate tap that writes to it).
+        .catch { emit(emptyPreferences()) }
+        .map { prefs ->
+            (prefs[Keys.RECORDS].orEmpty())
+                .mapNotNull { parse(it) }
+                .sortedByDescending { it.timestampMillis }
+        }
 
     fun history(): Flow<List<ZakatRecord>> = history
 

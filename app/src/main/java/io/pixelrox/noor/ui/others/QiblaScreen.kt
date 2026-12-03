@@ -65,8 +65,9 @@ fun cardinalDirection(degrees: Double): String = when (((degrees + 22.5) % 360).
 
 /**
  * Qibla compass. The dial rotates with the phone using SensorManager
- * (accelerometer + magnetometer); the Kaaba marker sits at the qibla
- * bearing, so turning until it is at the top faces the Kaaba.
+ * (accelerometer + magnetometer); the gold arrow points at the qibla
+ * bearing, so turning until it is under the fixed triangle at the top
+ * faces the Kaaba.
  *
  * NOTE: sensor accuracy must be verified on a real phone — magnetometer
  * readings vary by device and nearby metal, and the dial should be
@@ -142,7 +143,7 @@ fun QiblaScreen(navController: NavController) {
                     val radius = size.minDimension / 2 - 8.dp.toPx()
                     // Outer ring.
                     drawCircle(color = onSurface, radius = radius, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx()))
-                    // North tick + Kaaba marker, rotated so the dial follows the phone.
+                    // North tick + Kaaba arrow, rotated so the dial follows the phone.
                     rotate(degrees = -heading) {
                         // North marker.
                         drawLine(
@@ -151,21 +152,47 @@ fun QiblaScreen(navController: NavController) {
                             end = center + Offset(0f, -radius + 24.dp.toPx()),
                             strokeWidth = 6.dp.toPx(),
                         )
-                        // Kaaba marker at the qibla bearing.
+                        // Kaaba arrow: a long needle pointing at the qibla
+                        // bearing — a gold triangle from near the centre to
+                        // the ring, with a short tail on the opposite side.
+                        // (The old gold dot was easy to miss; the arrow
+                        // shows the direction at a glance.)
                         val angle = Math.toRadians(bearing)
-                        val marker = center + Offset(
-                            (sin(angle) * (radius - 32.dp.toPx())).toFloat(),
-                            (-cos(angle) * (radius - 32.dp.toPx())).toFloat(),
+                        val dir = Offset(
+                            sin(angle).toFloat(),
+                            (-cos(angle)).toFloat(),
                         )
-                        drawCircle(color = Color(0xFFC9A227), radius = 14.dp.toPx(), center = marker)
+                        val perp = Offset(dir.y, -dir.x)
+                        val tip = center + dir * (radius - 18.dp.toPx())
+                        val base = center + dir * 30.dp.toPx()
+                        val halfWidth = 13.dp.toPx()
+                        val arrow = androidx.compose.ui.graphics.Path().apply {
+                            moveTo(tip.x, tip.y)
+                            lineTo((base + perp * halfWidth).x, (base + perp * halfWidth).y)
+                            lineTo((base - perp * halfWidth).x, (base - perp * halfWidth).y)
+                            close()
+                        }
+                        drawPath(arrow, color = Color(0xFFC9A227))
+                        // Tail: short dark triangle pointing the other way.
+                        val tailTip = center - dir * (radius * 0.38f)
+                        val tail = androidx.compose.ui.graphics.Path().apply {
+                            moveTo(tailTip.x, tailTip.y)
+                            lineTo((center + perp * 8.dp.toPx()).x, (center + perp * 8.dp.toPx()).y)
+                            lineTo((center - perp * 8.dp.toPx()).x, (center - perp * 8.dp.toPx()).y)
+                            close()
+                        }
+                        drawPath(tail, color = onSurface.copy(alpha = 0.55f))
+                        drawCircle(color = onSurface, radius = 6.dp.toPx(), center = center)
                     }
-                    // Fixed pointer at the top: turn until the gold dot is under it.
-                    drawLine(
-                        color = Color(0xFFC9A227),
-                        start = center + Offset(0f, -radius - 12.dp.toPx()),
-                        end = center + Offset(0f, -radius + 8.dp.toPx()),
-                        strokeWidth = 6.dp.toPx(),
-                    )
+                    // Fixed triangle pointer at the top: turn the phone
+                    // until the gold arrow points at it.
+                    val pointer = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(center.x, center.y - radius + 4.dp.toPx())
+                        lineTo(center.x - 11.dp.toPx(), center.y - radius - 16.dp.toPx())
+                        lineTo(center.x + 11.dp.toPx(), center.y - radius - 16.dp.toPx())
+                        close()
+                    }
+                    drawPath(pointer, color = Color(0xFFC9A227))
                 }
             }
             Text(

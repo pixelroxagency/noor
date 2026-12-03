@@ -9,4 +9,13 @@
     <string name="names_empty">No name matches your search.</string>
     <string name="names_tts_note">Pronunciation is spoken by your device in Arabic (Text-to-Speech), because the Names API provides no audio.</string>
     <string name="names_tts_unavailable">Arabic voice is not available on this device, so pronunciation audio cannot be played.</string>
+    <string name="names_reciter">Reciter</string>
+    <string name="names_reciter_alafasy">Mishary Rashid Al-Afasy</string>
+    <string name="names_reciter_alt">Alternative voice</string>
+    <string name="names_play_all">Play all 99 names</string>
+    <string name="names_pause">Pause</string>
+    <string name="names_resume">Resume</string>
+    <string name="names_stop">Stop</string>
+    <string name="names_reciter_note">The full 99 Names play in the selected reciter\'s real voice. Pick the reciter first, then press play.</string>
+    <string name="names_audio_error">Could not play the audio. Check your connection and try again.</string>
 </resources>

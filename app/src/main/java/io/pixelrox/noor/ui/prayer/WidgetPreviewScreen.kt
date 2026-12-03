@@ -4,6 +4,7 @@ import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.os.Build
+import android.widget.RemoteViews
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,6 +24,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,6 +32,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,21 +55,32 @@ import io.pixelrox.noor.ui.home.formatPrayerTime
 import io.pixelrox.noor.ui.home.nextPrayerInfo
 import io.pixelrox.noor.ui.home.prayerNameRes
 import io.pixelrox.noor.ui.theme.NoorGold
+import io.pixelrox.noor.widget.NoorWidget
 import io.pixelrox.noor.widget.NoorWidgetReceiver
 import java.time.Duration
 import java.time.LocalDateTime
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * Live preview of the home-screen widget inside a phone frame, using the
  * real prayer times, plus add-to-home-screen guidance. The "Add widget"
  * button uses the system pin request (Android 8+); on older devices, or if
  * the launcher declines, the manual steps below apply.
+ *
+ * Pin-request fix: the old code passed a null preview to
+ * requestPinAppWidget(), so several launchers showed a blank pin dialog
+ * and the request silently failed. It now passes a real RemoteViews
+ * preview (the same placeholder the system uses on placement) and checks
+ * isRequestPinAppWidgetSupported first, with a visible message — not just
+ * a toast — when the launcher cannot pin.
  */
 @Composable
 fun WidgetPreviewScreen(navController: NavController) {
     val viewModel: HomeViewModel = viewModel()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var pinMessage by remember { mutableStateOf<String?>(null) }
     val settings by io.pixelrox.noor.data.NoorDeps.settingsRepository.settings.collectAsState(
         initial = io.pixelrox.noor.data.NoorDeps.settingsRepository.defaultSettings,
     )
@@ -185,27 +199,53 @@ fun WidgetPreviewScreen(navController: NavController) {
                 onClick = {
                     val activity = context as? Activity
                     if (activity == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-                        Toast.makeText(
-                            context,
-                            context.getString(R.string.widget_add_hint),
-                            Toast.LENGTH_LONG,
-                        ).show()
+                        pinMessage = context.getString(R.string.widget_add_hint)
                         return@Button
                     }
                     val manager = activity.getSystemService(AppWidgetManager::class.java)
                     val provider = ComponentName(activity, NoorWidgetReceiver::class.java)
-                    val pinned = manager.requestPinAppWidget(provider, null, null)
-                    if (!pinned) {
-                        Toast.makeText(
-                            activity,
-                            activity.getString(R.string.widget_add_hint),
-                            Toast.LENGTH_LONG,
-                        ).show()
+                    if (!manager.isRequestPinAppWidgetSupported) {
+                        pinMessage = context.getString(R.string.widget_pin_unsupported)
+                        return@Button
+                    }
+                    // A real preview: with a null preview several launchers
+                    // show a blank pin dialog and the request fails.
+                    val preview = RemoteViews(activity.packageName, R.layout.widget_initial)
+                    val pinned = manager.requestPinAppWidget(provider, preview, null)
+                    pinMessage = if (pinned) {
+                        context.getString(R.string.widget_pin_requested)
+                    } else {
+                        context.getString(R.string.widget_add_hint)
                     }
                 },
                 modifier = Modifier.padding(horizontal = 16.dp),
             ) {
                 Text(stringResource(R.string.widget_add_button))
+            }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = {
+                    scope.launch {
+                        runCatching { NoorWidget().updateAll(context) }
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.widget_refreshed),
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    }
+                },
+                modifier = Modifier.padding(horizontal = 16.dp),
+            ) {
+                Text(stringResource(R.string.widget_refresh_button))
+            }
+            pinMessage?.let { message ->
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
             }
 
             Spacer(Modifier.height(8.dp))

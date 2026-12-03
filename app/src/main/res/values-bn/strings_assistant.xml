@@ -9,6 +9,11 @@
     <string name="assistant_no_key">সহকারী ব্যবহার করতে সেটিংসে আপনার ফ্রি Gemini API কী যোগ করুন।</string>
     <string name="assistant_no_key_button">সেটিংস খুলুন</string>
     <string name="assistant_error">উত্তর পাওয়া যায়নি। সংযোগ ও API কী দেখে আবার চেষ্টা করুন।</string>
+    <string name="assistant_error_invalid_key">API কীটি গ্রহণ করা হয়নি (ভুল কী, অথবা কী-তে সীমাবদ্ধতা আছে / Gemini API চালু নেই)। সেটিংসে গিয়ে Google AI Studio থেকে নতুন কী বসিয়ে আবার চেষ্টা করুন।</string>
+    <string name="assistant_error_no_internet">ইন্টারনেট সংযোগ নেই। সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="assistant_error_rate_limited">Gemini এখন ব্যস্ত, অথবা ফ্রি সীমা শেষ হয়ে গেছে। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="assistant_error_model">Gemini কোনো মডেল দিয়েই উত্তর দিল না। পরে আবার চেষ্টা করুন।</string>
+    <string name="assistant_error_blocked">Gemini এই প্রশ্নের উত্তর দিতে অস্বীকৃতি জানিয়েছে। প্রশ্নটি অন্যভাবে লিখে আবার চেষ্টা করুন।</string>
     <string name="assistant_you">আপনি</string>
     <string name="assistant_ai">নূর সহকারী</string>
 </resources>

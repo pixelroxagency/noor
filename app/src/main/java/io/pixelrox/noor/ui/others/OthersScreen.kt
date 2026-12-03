@@ -69,6 +69,7 @@ fun OthersScreen(navController: NavController) {
         OthersItem(R.string.others_names, R.string.others_names_desc, Icons.Filled.Star, Routes.NAMES),
         OthersItem(R.string.others_hajj, R.string.others_hajj_desc, Icons.Filled.Book, Routes.HAJJ),
         OthersItem(R.string.others_makkah, R.string.others_makkah_desc, Icons.Filled.PlayArrow, Routes.MAKKAH),
+        OthersItem(R.string.others_landmarks, R.string.others_landmarks_desc, Icons.Filled.AccountBalance, Routes.LANDMARKS),
         OthersItem(R.string.others_learn, R.string.others_learn_desc, Icons.Filled.School, Routes.LEARN),
         OthersItem(R.string.others_assistant, R.string.others_assistant_desc, Icons.Filled.Favorite, Routes.ASSISTANT),
         OthersItem(R.string.others_widget, R.string.others_widget_desc, Icons.Filled.GridView, Routes.WIDGET),

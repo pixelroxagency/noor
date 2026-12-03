@@ -3,6 +3,20 @@
 <resources>
     <string name="quran_title">Quran</string>
     <string name="quran_search_hint">Search surah by name or number…</string>
+    <string name="quran_search_advanced">Advanced Search</string>
+    <string name="quran_search_surah">Surah</string>
+    <string name="quran_search_surah_hint">Type a surah name or number…</string>
+    <string name="quran_search_ayah_number">Ayah number</string>
+    <string name="quran_search_go_ayah">Go to ayah</string>
+    <string name="quran_search_read_surah">Read surah</string>
+    <string name="quran_search_ayah_invalid">Enter an ayah number between 1 and %1$d</string>
+    <string name="quran_search_text">Search by ayah text (Arabic)</string>
+    <string name="quran_search_text_hint">Type Arabic words…</string>
+    <string name="quran_search_button">Search</string>
+    <string name="quran_search_results">Found %1$d ayahs</string>
+    <string name="quran_search_no_results">No ayah matches your search.</string>
+    <string name="quran_search_error">Search failed. Check your connection and try again.</string>
+    <string name="quran_search_revelation_all">All</string>
     <string name="quran_continue_reading">Continue reading</string>
     <string name="quran_continue_empty">Start reading the Quran — your place will be saved here.</string>
     <string name="quran_ayah_count">%1$d ayahs</string>
@@ -21,6 +35,10 @@
     <string name="quran_resume">Resume</string>
     <string name="quran_play_ayah">Play this ayah</string>
     <string name="quran_playing">Playing</string>
+    <string name="audio_mini_surah">Surah %1$d</string>
+    <string name="audio_mini_ayah">Ayah %1$d</string>
+    <string name="audio_mini_playing">Playing — tap to open the surah</string>
+    <string name="audio_mini_paused">Paused</string>
     <string name="quran_word_by_word">Word by word</string>
     <string name="quran_tafsir">Tafsir</string>
     <string name="quran_tafsir_loading">Loading tafsir…</string>

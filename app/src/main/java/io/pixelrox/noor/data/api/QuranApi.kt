@@ -38,6 +38,12 @@ interface QuranService {
     suspend fun getSurahAudio(
         @Path("number") number: Int,
     ): SurahAudioResponse
+
+    /** Full-Quran Arabic text search. Returns matches with surah + ayah. */
+    @GET("v1/search/{keyword}")
+    suspend fun searchAyahs(
+        @Path("keyword") keyword: String,
+    ): AyahSearchResponse
 }
 
 data class SurahListResponse(val data: List<SurahDto>)
@@ -67,6 +73,20 @@ data class SurahAudioDto(val ayahs: List<AudioAyahDto>)
 data class AudioAyahDto(
     val numberInSurah: Int,
     val audio: String,
+)
+
+data class AyahSearchResponse(val data: AyahSearchData)
+data class AyahSearchData(val count: Int, val matches: List<AyahSearchMatch>)
+data class AyahSearchMatch(
+    val number: Int,
+    val text: String,
+    val numberInSurah: Int,
+    val surah: SearchSurahDto,
+)
+data class SearchSurahDto(
+    val number: Int,
+    val englishName: String,
+    val name: String,
 )
 
 fun SurahDto.toSurahInfo() = SurahInfo(

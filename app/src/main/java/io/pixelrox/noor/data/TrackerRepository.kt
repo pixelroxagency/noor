@@ -143,11 +143,35 @@ class TrackerRepository(context: Context) {
         )
     }
 
-    /** Live map of owed qaza prayers per prayer (only entries > 0 are shown by the UI). */
-    fun observeQaza(): Flow<Map<Prayer, Int>> =
-        dataStore.data.map { prefs ->
-            TRACKED_PRAYERS.associateWith { prefs[qazaKey(it)] ?: 0 }
+    /**
+     * Live map of owed qaza prayers per prayer (only entries > 0 are shown by the UI).
+     * Settles past days first, so opening the ledger straight after
+     * midnight — or straight from the Home screen — shows the prayers
+     * that just became owed. (Before this fix the ledger never settled
+     * on its own: it only updated when the tracker screen happened to
+     * open first, so it looked out of sync with the tracker.)
+     */
+    fun observeQaza(): Flow<Map<Prayer, Int>> = flow {
+        settlePastDays()
+        emitAll(
+            dataStore.data.map { prefs ->
+                TRACKED_PRAYERS.associateWith { prefs[qazaKey(it)] ?: 0 }
+            },
+        )
+    }
+
+    /**
+     * Add one owed qaza prayer of this kind by hand — for prayers missed
+     * before the app was installed, or on days that were never tracked.
+     * The tracker can only clear what is owed (marking a prayer "made
+     * up"); this is the way to put a missed prayer into the ledger.
+     */
+    suspend fun addQaza(prayer: Prayer) {
+        dataStore.edit { prefs ->
+            val key = qazaKey(prayer)
+            prefs[key] = (prefs[key] ?: 0) + 1
         }
+    }
 
     /** Consecutive fully-done days, ending today if today is done, else yesterday. */
     suspend fun currentStreak(): Int {

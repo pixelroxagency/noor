@@ -9,6 +9,11 @@
     <string name="assistant_no_key">Add your free Gemini API key in Settings to use the assistant.</string>
     <string name="assistant_no_key_button">Open Settings</string>
     <string name="assistant_error">Could not get an answer. Check your connection and API key, then try again.</string>
+    <string name="assistant_error_invalid_key">The API key is not accepted (wrong key, or the key is restricted / the Gemini API is not enabled for it). In Settings, paste a fresh key from Google AI Studio and try again.</string>
+    <string name="assistant_error_no_internet">No internet connection. Check your connection and try again.</string>
+    <string name="assistant_error_rate_limited">Gemini is busy / the free quota is used up for now. Please wait a little and try again.</string>
+    <string name="assistant_error_model">Gemini did not answer with any available model. Please try again later.</string>
+    <string name="assistant_error_blocked">Gemini declined to answer this question. Please rephrase it and try again.</string>
     <string name="assistant_you">You</string>
     <string name="assistant_ai">Noor Assistant</string>
 </resources>

@@ -40,6 +40,17 @@
     <string name="settings_madhab_updates_note">The new Asr time updates Home, the daily schedule and the monthly calendar together.</string>
 
     <string name="settings_location">Location</string>
+    <string name="location_title">Location</string>
+    <string name="location_current_title">Current location</string>
+    <string name="location_coordinates">%1$.4f, %2$.4f</string>
+    <string name="location_detect">Detect my location now</string>
+    <string name="location_detecting">Detecting location…</string>
+    <string name="location_detect_failed">Could not get your location. Check GPS and try again.</string>
+    <string name="location_saved">Location saved — prayer times updated.</string>
+    <string name="location_not_found">Could not find that place. Prayer times were not changed — try “Detect my location now”.</string>
+    <string name="location_city_note">Saving a city looks up its real coordinates, so prayer times change to that place.</string>
+    <string name="location_note">Changing the city, GPS, method or madhab updates Home, the timetable, the alarms and the widget together.</string>
+    <string name="location_open_settings">Open full Settings</string>
     <string name="settings_gps">Use GPS location</string>
     <string name="settings_gps_desc">Prayer times follow your phone\'s GPS position instead of the saved city.</string>
     <string name="settings_gps_permission">Location permission is needed to use GPS.</string>

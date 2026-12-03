@@ -29,6 +29,8 @@
     <string name="others_hajj_desc">Step-by-step rites</string>
     <string name="others_makkah">Makkah Live</string>
     <string name="others_makkah_desc">Live from the Haramain</string>
+    <string name="others_landmarks">Islamic Landmarks</string>
+    <string name="others_landmarks_desc">Historic places by country</string>
     <string name="others_learn">Learn to Pray</string>
     <string name="others_learn_desc">Step-by-step prayer guide</string>
     <string name="others_assistant">Islamic AI Assistant</string>
@@ -70,6 +72,7 @@
     <string name="zakat_below_nisab">Your assets are below the nisab, so no zakat is due.</string>
     <string name="zakat_save">Save to history</string>
     <string name="zakat_saved">Saved to history.</string>
+    <string name="zakat_error">Could not save the calculation. Check the numbers and try again.</string>
     <string name="zakat_history">History</string>
     <string name="zakat_history_empty">No zakat calculations saved yet.</string>
     <string name="zakat_price_note">Enter today\'s gold and silver price per gram yourself — no live price is fetched.</string>
@@ -79,6 +82,7 @@
     <!-- Mosques -->
     <string name="mosques_title">Nearby Mosques</string>
     <string name="mosques_empty">No mosques found within 5 km. Try again from a different location.</string>
+    <string name="nearby_cached_note">Showing the last saved list — no connection right now. Pull to try again when you are online.</string>
     <string name="mosques_directions">Directions</string>
     <string name="mosques_source_note">Live list from OpenStreetMap (Overpass). The web app verified 25 real Dhaka mosques from this source.</string>
     <string name="mosques_distance_km">%1$s km</string>
@@ -101,6 +105,11 @@
     <string name="ramadan_not_ramadan">It is not Ramadan now — the countdown below is approximate.</string>
     <string name="ramadan_tracker_title">Fasting tracker</string>
     <string name="ramadan_tracker_note">Tap a day to mark it fasted or missed. Saved on this device.</string>
+    <string name="ramadan_fasted_count">Fasted %1$d days this month</string>
+    <string name="landmarks_title">Islamic Landmarks</string>
+    <string name="landmarks_select_country">Choose a country</string>
+    <string name="landmarks_maps_button">Open in Google Maps</string>
+    <string name="landmarks_count">%1$d places</string>
 
     <!-- Hajj -->
     <string name="hajj_title">Hajj &amp; Umrah Guide</string>
@@ -114,7 +123,8 @@
     <string name="makkah_madinah_tab">Madinah</string>
     <string name="makkah_tap_to_load">Tap to load the live stream</string>
     <string name="makkah_open_browser">Open in browser instead</string>
-    <string name="makkah_verify_note">Live playback must be verified on a real phone. If the stream does not load here, use the browser link (meccamadinahconnect.com/live).</string>
+    <string name="makkah_verify_note">Live video uses mobile data (about 0.5–1.5 GB per hour). The stream plays inside the app — no YouTube, no browser.</string>
+    <string name="makkah_error">The live stream could not be loaded. Check your connection and try again.</string>
 
     <!-- Learn to pray -->
     <string name="learn_title">Learn to Pray</string>

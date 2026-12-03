@@ -2,6 +2,20 @@
 <resources>
     <string name="quran_title">কুরআন</string>
     <string name="quran_search_hint">নাম বা নম্বর দিয়ে সূরা খুঁজুন…</string>
+    <string name="quran_search_advanced">উন্নত খোঁজ</string>
+    <string name="quran_search_surah">সুরা</string>
+    <string name="quran_search_surah_hint">সুরার নাম বা নম্বর লিখুন…</string>
+    <string name="quran_search_ayah_number">আয়াত নম্বর</string>
+    <string name="quran_search_go_ayah">আয়াতে যান</string>
+    <string name="quran_search_read_surah">সুরাটি পড়ুন</string>
+    <string name="quran_search_ayah_invalid">১ থেকে %1$d-এর মধ্যে আয়াত নম্বর লিখুন</string>
+    <string name="quran_search_text">আয়াতের লেখা দিয়ে খুঁজুন (আরবি)</string>
+    <string name="quran_search_text_hint">আরবি শব্দ লিখুন…</string>
+    <string name="quran_search_button">খুঁজুন</string>
+    <string name="quran_search_results">%1$dটি আয়াত পাওয়া গেছে</string>
+    <string name="quran_search_no_results">আপনার খোঁজের সাথে কোনো আয়াত মেলেনি।</string>
+    <string name="quran_search_error">খোঁজা যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="quran_search_revelation_all">সব</string>
     <string name="quran_continue_reading">পড়া চালিয়ে যান</string>
     <string name="quran_continue_empty">কুরআন পড়া শুরু করুন — আপনার জায়গা এখানে সংরক্ষিত থাকবে।</string>
     <string name="quran_ayah_count">%1$dটি আয়াত</string>
@@ -20,6 +34,10 @@
     <string name="quran_resume">আবার চালান</string>
     <string name="quran_play_ayah">এই আয়াতটি চালান</string>
     <string name="quran_playing">চলছে</string>
+    <string name="audio_mini_surah">সূরা %1$d</string>
+    <string name="audio_mini_ayah">আয়াত %1$d</string>
+    <string name="audio_mini_playing">চলছে — সূরা খুলতে চাপুন</string>
+    <string name="audio_mini_paused">বিরতিতে আছে</string>
     <string name="quran_word_by_word">শব্দে শব্দে</string>
     <string name="quran_tafsir">তাফসির</string>
     <string name="quran_tafsir_loading">তাফসির লোড হচ্ছে…</string>

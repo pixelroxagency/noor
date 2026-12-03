@@ -123,6 +123,10 @@ fun PrayerTrackerScreen(navController: NavController) {
     val monthStatuses by NoorDeps.trackerRepository
         .observeMonth(yearMonth.year, yearMonth.monthValue)
         .collectAsState(initial = emptyList())
+    // Owed qaza, live from the same store the ledger reads — so the
+    // tracker always shows the same number as the ledger.
+    val qazaOwed by NoorDeps.trackerRepository.observeQaza()
+        .collectAsState(initial = emptyMap())
 
     val today = LocalDate.now()
     val isCurrentMonth = yearMonth == YearMonth.now()
@@ -296,7 +300,17 @@ fun PrayerTrackerScreen(navController: NavController) {
                 onClick = { navController.navigate(Routes.QAZA) },
                 modifier = Modifier.padding(horizontal = 16.dp),
             ) {
-                Text(stringResource(R.string.tracker_qaza_link))
+                Text(
+                    stringResource(R.string.tracker_qaza_link) +
+                        if (qazaOwed.values.sum() > 0) {
+                            " • " + stringResource(
+                                R.string.qaza_total_owed_value,
+                                qazaOwed.values.sum(),
+                            )
+                        } else {
+                            ""
+                        },
+                )
             }
 
             // Day rows (today first).

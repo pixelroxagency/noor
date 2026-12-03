@@ -3,6 +3,7 @@ package io.pixelrox.noor.ui.settings
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.location.Geocoder
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
@@ -16,18 +17,31 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ChatBubble
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -35,6 +49,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -65,10 +80,17 @@ import io.pixelrox.noor.BuildConfig
 import io.pixelrox.noor.R
 import io.pixelrox.noor.data.NoorDeps
 import io.pixelrox.noor.data.model.APP_LANGUAGES
+import io.pixelrox.noor.notifications.AzanScheduler
+import io.pixelrox.noor.navigation.Routes
+import io.pixelrox.noor.ui.components.NoorTopBar
 import io.pixelrox.noor.ui.components.SectionTitle
 import io.pixelrox.noor.ui.theme.NoorPalettes
+import io.pixelrox.noor.widget.NoorWidget
+import java.util.Locale
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Full Settings screen.
@@ -83,58 +105,214 @@ import kotlinx.coroutines.launch
  *     Fajr smart alarm. (f) Reading — numerals. (g) AI — Gemini API key.
  * (h) About — version + sources.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(navController: NavController) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val repo = NoorDeps.settingsRepository
     val settings by repo.settings.collectAsState(initial = repo.defaultSettings)
-    fun update(transform: (io.pixelrox.noor.data.AppSettings) -> io.pixelrox.noor.data.AppSettings) {
-        scope.launch { repo.update(transform) }
-    }
+    val languageName = APP_LANGUAGES.firstOrNull { it.code == settings.language }?.nativeName
+        ?: settings.language
+    val themeName = stringResource(
+        when (settings.themeMode) {
+            "dark" -> R.string.settings_theme_dark
+            "auto" -> R.string.settings_theme_auto
+            else -> R.string.settings_theme_light
+        },
+    )
 
     LazyColumn(modifier = Modifier.fillMaxSize()) {
         item { SectionTitle(stringResource(R.string.settings_title)) }
-
-        // ---- (a) Language ----
-        item { SectionTitle(stringResource(R.string.settings_language)) }
         item {
-            Text(
-                stringResource(R.string.settings_language_note),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-            )
-        }
-        items(APP_LANGUAGES.size) { index ->
-            val lang = APP_LANGUAGES[index]
-            Row(
+            Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { update { it.copy(language = lang.code) } }
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
             ) {
-                Text(lang.flag, style = MaterialTheme.typography.titleLarge)
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(lang.nativeName, style = MaterialTheme.typography.bodyLarge)
-                    Text(
-                        lang.country + if (lang.rtl) " · " + stringResource(R.string.settings_rtl_note) else "",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                Column {
+                    SettingsMenuRow(
+                        icon = Icons.Filled.Language,
+                        title = stringResource(R.string.settings_language),
+                        summary = languageName,
+                        onClick = { navController.navigate(Routes.SETTINGS_LANGUAGE) },
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                    SettingsMenuRow(
+                        icon = Icons.Filled.DarkMode,
+                        title = stringResource(R.string.settings_appearance),
+                        summary = themeName,
+                        onClick = { navController.navigate(Routes.SETTINGS_APPEARANCE) },
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                    SettingsMenuRow(
+                        icon = Icons.Filled.Schedule,
+                        title = stringResource(R.string.settings_prayer),
+                        summary = settings.city,
+                        onClick = { navController.navigate(Routes.SETTINGS_PRAYER) },
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                    SettingsMenuRow(
+                        icon = Icons.Filled.Place,
+                        title = stringResource(R.string.settings_location),
+                        summary = settings.city,
+                        onClick = { navController.navigate(Routes.LOCATION) },
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                    SettingsMenuRow(
+                        icon = Icons.Filled.Notifications,
+                        title = stringResource(R.string.settings_notifications),
+                        summary = stringResource(
+                            R.string.settings_notify_minutes_format,
+                            settings.notifyMinutes,
+                        ),
+                        onClick = { navController.navigate(Routes.SETTINGS_NOTIFICATIONS) },
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                    SettingsMenuRow(
+                        icon = Icons.Filled.MenuBook,
+                        title = stringResource(R.string.settings_reading),
+                        summary = stringResource(
+                            if (settings.numerals == "bengali") R.string.settings_numerals_bengali
+                            else R.string.settings_numerals_latin,
+                        ),
+                        onClick = { navController.navigate(Routes.SETTINGS_READING) },
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                    SettingsMenuRow(
+                        icon = Icons.Filled.ChatBubble,
+                        title = stringResource(R.string.settings_ai),
+                        summary = if (settings.geminiApiKey.isBlank()) {
+                            stringResource(R.string.settings_gemini_key_hint)
+                        } else {
+                            "••••••••"
+                        },
+                        onClick = { navController.navigate(Routes.SETTINGS_AI) },
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                    SettingsMenuRow(
+                        icon = Icons.Filled.Info,
+                        title = stringResource(R.string.settings_about),
+                        summary = stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
+                        onClick = { navController.navigate(Routes.SETTINGS_ABOUT) },
                     )
                 }
-                RadioButton(
-                    selected = settings.language == lang.code,
-                    onClick = { update { it.copy(language = lang.code) } },
-                )
             }
         }
+    }
+}
 
-        // ---- (b) Appearance ----
-        item { SectionTitle(stringResource(R.string.settings_appearance)) }
+@Composable
+private fun SettingsMenuRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    summary: String,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Icon(
+            icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(24.dp),
+        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                summary,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Icon(
+            Icons.Filled.ChevronRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+/** Shared settings state + update for the sub-screens below. */
+@Composable
+private fun useSettings(): Pair<io.pixelrox.noor.data.AppSettings, ((io.pixelrox.noor.data.AppSettings) -> io.pixelrox.noor.data.AppSettings) -> Unit> {
+    val scope = rememberCoroutineScope()
+    val repo = NoorDeps.settingsRepository
+    val settings by repo.settings.collectAsState(initial = repo.defaultSettings)
+    return settings to { transform -> scope.launch { repo.update(transform) } }
+}
+
+/**
+ * Language — one dropdown, not 14 rows. The field shows the current
+ * language (flag + native name); tapping opens the list and the choice
+ * applies immediately.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun LanguageSettingsScreen(navController: NavController) {
+    val (settings, update) = useSettings()
+    var expanded by remember { mutableStateOf(false) }
+    val current = APP_LANGUAGES.firstOrNull { it.code == settings.language } ?: APP_LANGUAGES.first()
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        NoorTopBar(stringResource(R.string.settings_language), navController)
+        Text(
+            stringResource(R.string.settings_language_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        )
+        ExposedDropdownMenuBox(
+            expanded = expanded,
+            onExpandedChange = { expanded = it },
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        ) {
+            OutlinedTextField(
+                value = "${current.flag}  ${current.nativeName}",
+                onValueChange = {},
+                readOnly = true,
+                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+                modifier = Modifier
+                    .menuAnchor()
+                    .fillMaxWidth(),
+            )
+            ExposedDropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false },
+                modifier = Modifier.heightIn(max = 320.dp),
+            ) {
+                APP_LANGUAGES.forEach { lang ->
+                    DropdownMenuItem(
+                        text = {
+                            Column {
+                                Text("${lang.flag}  ${lang.nativeName}", style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    lang.country + if (lang.rtl) " · " + stringResource(R.string.settings_rtl_note) else "",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        },
+                        onClick = { update { it.copy(language = lang.code) }; expanded = false },
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Appearance — theme (Light / Dark / System), palette, font size, preview. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun AppearanceSettingsScreen(navController: NavController) {
+    val (settings, update) = useSettings()
+
+    LazyColumn(modifier = Modifier.fillMaxSize()) {
+        item { NoorTopBar(stringResource(R.string.settings_appearance), navController) }
         item {
             Text(
                 stringResource(R.string.settings_theme),
@@ -143,7 +321,14 @@ fun SettingsScreen(navController: NavController) {
             )
         }
         item {
-            Row(modifier = Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // FlowRow, not Row: "স্বয়ংক্রিয় (সিস্টেম)" is wide, and in
+            // other languages (e.g. French) the three chips do not fit on
+            // one line — a Row squeezes/clips the last one.
+            FlowRow(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 listOf(
                     "light" to R.string.settings_theme_light,
                     "dark" to R.string.settings_theme_dark,
@@ -236,22 +421,70 @@ fun SettingsScreen(navController: NavController) {
                 }
             }
         }
+    }
+}
 
-        // ---- (c) Prayer ----
-        item { SectionTitle(stringResource(R.string.settings_prayer)) }
+/** Prayer — city, calculation method, madhab (only Asr changes). */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun PrayerSettingsScreen(navController: NavController) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val repo = NoorDeps.settingsRepository
+    val (settings, update) = useSettings()
+
+    LazyColumn(modifier = Modifier.fillMaxSize()) {
+        item { NoorTopBar(stringResource(R.string.settings_prayer), navController) }
         item {
             var cityText by remember(settings.city) { mutableStateOf(settings.city) }
+            var cityNotFound by remember { mutableStateOf(false) }
+            // Saving only the name never moved the prayer times (video
+            // 2026-12-03: Boss typed "Dhaka" here and times stayed put).
+            // Save now looks the place up with Geocoder and saves its real
+            // coordinates, turns GPS follow-me OFF (a manual city and GPS
+            // would fight each other), and re-schedules the alarms and
+            // refreshes the widget. If the place is not found, the old
+            // times are left untouched and a message shows.
             OutlinedTextField(
                 value = cityText,
-                onValueChange = { cityText = it },
+                onValueChange = { cityText = it; cityNotFound = false },
                 label = { Text(stringResource(R.string.settings_city)) },
                 placeholder = { Text(stringResource(R.string.settings_city_hint)) },
                 singleLine = true,
+                isError = cityNotFound,
+                supportingText = if (cityNotFound) {
+                    { Text(stringResource(R.string.location_not_found)) }
+                } else null,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 trailingIcon = {
-                    TextButton(onClick = { update { it.copy(city = cityText) } }) {
+                    TextButton(onClick = {
+                        val name = cityText.trim()
+                        if (name.isEmpty()) return@TextButton
+                        scope.launch {
+                            val place = withContext(Dispatchers.IO) {
+                                runCatching {
+                                    Geocoder(context, Locale.getDefault())
+                                        .getFromLocationName(name, 1)?.firstOrNull()
+                                }.getOrNull()
+                            }
+                            if (place == null) {
+                                cityNotFound = true
+                                return@launch
+                            }
+                            repo.update {
+                                it.copy(
+                                    city = name,
+                                    latitude = place.latitude,
+                                    longitude = place.longitude,
+                                    gpsEnabled = false,
+                                )
+                            }
+                            AzanScheduler.scheduleAllPrayers(context)
+                            runCatching { NoorWidget().updateAll(context) }
+                        }
+                    }) {
                         Text(stringResource(R.string.save))
                     }
                 },
@@ -273,7 +506,11 @@ fun SettingsScreen(navController: NavController) {
             )
         }
         item {
-            Row(modifier = Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 listOf(
                     "hanafi" to R.string.settings_madhab_hanafi,
                     "shafii" to R.string.settings_madhab_shafii,
@@ -306,13 +543,16 @@ fun SettingsScreen(navController: NavController) {
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
             )
         }
+    }
+}
 
-        // ---- (d) Location ----
-        item { SectionTitle(stringResource(R.string.settings_location)) }
-        item { GpsRow(settings.gpsEnabled, onToggle = { enabled -> update { it.copy(gpsEnabled = enabled) } }) }
+/** Notifications & azan — lead time, on/off, voice 1..6 with preview, Fajr smart alarm. */
+@Composable
+fun NotificationsSettingsScreen(navController: NavController) {
+    val (settings, update) = useSettings()
 
-        // ---- (e) Notifications & azan ----
-        item { SectionTitle(stringResource(R.string.settings_notifications)) }
+    LazyColumn(modifier = Modifier.fillMaxSize()) {
+        item { NoorTopBar(stringResource(R.string.settings_notifications), navController) }
         item {
             Text(
                 stringResource(R.string.settings_notify_minutes),
@@ -378,62 +618,75 @@ fun SettingsScreen(navController: NavController) {
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
         }
+    }
+}
 
-        // ---- (f) Reading ----
-        item { SectionTitle(stringResource(R.string.settings_reading)) }
-        item {
-            Row(modifier = Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ChoiceChip(
-                    label = stringResource(R.string.settings_numerals_bengali),
-                    selected = settings.numerals == "bengali",
-                    onClick = { update { it.copy(numerals = "bengali") } },
-                )
-                ChoiceChip(
-                    label = stringResource(R.string.settings_numerals_latin),
-                    selected = settings.numerals == "latin",
-                    onClick = { update { it.copy(numerals = "latin") } },
-                )
-            }
+/** Reading — numerals (Bengali / Latin). */
+@Composable
+fun ReadingSettingsScreen(navController: NavController) {
+    val (settings, update) = useSettings()
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        NoorTopBar(stringResource(R.string.settings_reading), navController)
+        Row(modifier = Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ChoiceChip(
+                label = stringResource(R.string.settings_numerals_bengali),
+                selected = settings.numerals == "bengali",
+                onClick = { update { it.copy(numerals = "bengali") } },
+            )
+            ChoiceChip(
+                label = stringResource(R.string.settings_numerals_latin),
+                selected = settings.numerals == "latin",
+                onClick = { update { it.copy(numerals = "latin") } },
+            )
         }
+    }
+}
 
-        // ---- (g) AI assistant ----
-        item { SectionTitle(stringResource(R.string.settings_ai)) }
-        item {
-            var keyText by remember(settings.geminiApiKey) { mutableStateOf(settings.geminiApiKey) }
-            Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                OutlinedTextField(
-                    value = keyText,
-                    onValueChange = { keyText = it },
-                    label = { Text(stringResource(R.string.settings_gemini_key)) },
-                    placeholder = { Text(stringResource(R.string.settings_gemini_key_hint)) },
-                    singleLine = true,
-                    visualTransformation = PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    modifier = Modifier.fillMaxWidth(),
-                    trailingIcon = {
-                        TextButton(onClick = { update { it.copy(geminiApiKey = keyText.trim()) } }) {
-                            Text(stringResource(R.string.save))
-                        }
-                    },
-                )
-                Text(
-                    stringResource(R.string.settings_gemini_key_note),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 8.dp),
-                )
-            }
+/** AI assistant — Gemini API key. */
+@Composable
+fun AiSettingsScreen(navController: NavController) {
+    val (settings, update) = useSettings()
+    var keyText by remember(settings.geminiApiKey) { mutableStateOf(settings.geminiApiKey) }
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        NoorTopBar(stringResource(R.string.settings_ai), navController)
+        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+            OutlinedTextField(
+                value = keyText,
+                onValueChange = { keyText = it },
+                label = { Text(stringResource(R.string.settings_gemini_key)) },
+                placeholder = { Text(stringResource(R.string.settings_gemini_key_hint)) },
+                singleLine = true,
+                visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                modifier = Modifier.fillMaxWidth(),
+                trailingIcon = {
+                    TextButton(onClick = { update { it.copy(geminiApiKey = keyText.trim()) } }) {
+                        Text(stringResource(R.string.save))
+                    }
+                },
+            )
+            Text(
+                stringResource(R.string.settings_gemini_key_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp),
+            )
         }
+    }
+}
 
-        // ---- (h) About ----
-        item { SectionTitle(stringResource(R.string.settings_about)) }
-        item {
-            Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                Text(stringResource(R.string.settings_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyLarge)
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(stringResource(R.string.settings_sources), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(modifier = Modifier.height(32.dp))
-            }
+/** About — version + sources. */
+@Composable
+fun AboutSettingsScreen(navController: NavController) {
+    Column(modifier = Modifier.fillMaxSize()) {
+        NoorTopBar(stringResource(R.string.settings_about), navController)
+        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Text(stringResource(R.string.settings_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyLarge)
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(stringResource(R.string.settings_sources), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(modifier = Modifier.height(32.dp))
         }
     }
 }
@@ -500,7 +753,14 @@ private fun MethodPicker(selected: Int, onSelect: (Int) -> Unit) {
                 .menuAnchor()
                 .fillMaxWidth(),
         )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        // Height-capped: with 16 methods the menu used to run off the
+        // bottom of the screen (video 2026-12-03) and its last items could
+        // not be reached without scrolling inside an uncapped menu.
+        ExposedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.heightIn(max = 320.dp),
+        ) {
             ALADHAN_METHODS.forEach { (id, _) ->
                 DropdownMenuItem(
                     text = { Text(methodLabel(id)) },
@@ -608,15 +868,26 @@ private fun GpsRow(enabled: Boolean, onToggle: (Boolean) -> Unit) {
  * Azan voice 1..6 with a preview button. Preview streams the Aladhan
  * adhan audio for that voice (cdn.aladhan.com/audio/adhans/a1.mp3 … a6.mp3)
  * — verify the exact files play on a real phone.
+ *
+ * Video 2026-12-03: tapping Preview gave no feedback at all — the button
+ * just highlighted, with no sign the voice was playing and no way to stop
+ * it. The button now shows which voice is previewing (Pause icon + "Stop"
+ * text); tapping it again stops, starting another voice stops the first,
+ * and it clears itself when the audio finishes.
  */
 @Composable
 private fun AdhanVoicePicker(selected: Int, onSelect: (Int) -> Unit) {
     val context = LocalContext.current
     var previewError by remember { mutableStateOf(false) }
+    var previewingVoice by remember { mutableStateOf<Int?>(null) }
     val player = remember { MediaPlayer() }
-    DisposableEffect(Unit) { onDispose { player.release() } }
+    DisposableEffect(Unit) {
+        player.setOnCompletionListener { previewingVoice = null }
+        onDispose { player.release() }
+    }
     Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
         (1..6).forEach { voice ->
+            val isPreviewing = previewingVoice == voice
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -631,19 +902,37 @@ private fun AdhanVoicePicker(selected: Int, onSelect: (Int) -> Unit) {
                     modifier = Modifier.weight(1f),
                 )
                 TextButton(onClick = {
+                    if (isPreviewing) {
+                        runCatching { player.stop() }
+                        previewingVoice = null
+                        return@TextButton
+                    }
                     previewError = false
                     try {
                         player.reset()
                         player.setDataSource("https://cdn.aladhan.com/audio/adhans/a$voice.mp3")
                         player.setOnPreparedListener { it.start() }
-                        player.setOnErrorListener { _, _, _ -> previewError = true; true }
+                        player.setOnErrorListener { _, _, _ ->
+                            previewError = true; previewingVoice = null; true
+                        }
                         player.prepareAsync()
+                        previewingVoice = voice
                     } catch (_: Exception) {
                         previewError = true
+                        previewingVoice = null
                     }
                 }) {
-                    Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Text(stringResource(R.string.settings_adhan_preview))
+                    Icon(
+                        if (isPreviewing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Text(
+                        stringResource(
+                            if (isPreviewing) R.string.quran_stop
+                            else R.string.settings_adhan_preview,
+                        ),
+                    )
                 }
             }
         }

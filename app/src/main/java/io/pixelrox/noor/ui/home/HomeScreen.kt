@@ -24,14 +24,11 @@ import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -65,6 +62,7 @@ import io.pixelrox.noor.data.model.PrayerDay
 import io.pixelrox.noor.navigation.Routes
 import io.pixelrox.noor.ui.components.ErrorState
 import io.pixelrox.noor.ui.components.LoadingState
+import io.pixelrox.noor.ui.components.PremiumIconButton
 import io.pixelrox.noor.ui.components.SectionTitle
 import io.pixelrox.noor.ui.theme.NoorGold
 import java.time.Duration
@@ -304,7 +302,8 @@ fun HomeScreen(navController: NavController) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.clickable {
-                        navController.navigate(Routes.SETTINGS)
+                        // Location only — NOT the full Settings screen.
+                        navController.navigate(Routes.LOCATION)
                     },
                 ) {
                     Icon(
@@ -329,32 +328,23 @@ fun HomeScreen(navController: NavController) {
                     }
                 }
             }
-            BadgedBox(
-                badge = {
-                    if (showBadge) {
-                        Badge(containerColor = MaterialTheme.colorScheme.error)
+            PremiumIconButton(
+                icon = Icons.Filled.Notifications,
+                contentDescription = stringResource(R.string.home_notifications_button),
+                onClick = { navController.navigate(Routes.NOTIFICATIONS) },
+                showBadge = showBadge,
+            )
+            PremiumIconButton(
+                icon = if (isDark) Icons.Filled.LightMode else Icons.Filled.DarkMode,
+                contentDescription = stringResource(R.string.home_theme_button),
+                onClick = {
+                    scope.launch {
+                        NoorDeps.settingsRepository.update {
+                            it.copy(themeMode = if (isDark) "light" else "dark")
+                        }
                     }
                 },
-            ) {
-                IconButton(onClick = { navController.navigate(Routes.NOTIFICATIONS) }) {
-                    Icon(
-                        Icons.Filled.Notifications,
-                        contentDescription = stringResource(R.string.home_notifications_button),
-                    )
-                }
-            }
-            IconButton(onClick = {
-                scope.launch {
-                    NoorDeps.settingsRepository.update {
-                        it.copy(themeMode = if (isDark) "light" else "dark")
-                    }
-                }
-            }) {
-                Icon(
-                    if (isDark) Icons.Filled.LightMode else Icons.Filled.DarkMode,
-                    contentDescription = stringResource(R.string.home_theme_button),
-                )
-            }
+            )
         }
 
         // Hijri date line.

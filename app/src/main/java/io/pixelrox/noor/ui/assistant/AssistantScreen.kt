@@ -33,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import io.pixelrox.noor.R
+import io.pixelrox.noor.data.AssistantException
 import io.pixelrox.noor.data.AssistantRepository
 import io.pixelrox.noor.data.NoorDeps
 import io.pixelrox.noor.navigation.Routes
@@ -55,7 +56,10 @@ fun AssistantScreen(navController: NavController) {
     val messages = remember { mutableStateListOf<ChatMessage>() }
     var input by remember { mutableStateOf("") }
     var thinking by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf(false) }
+    // Typed error, not a plain boolean: before this every failure — retired
+    // model, bad key, no internet — showed the same generic line, so the
+    // user could not tell a valid key was failing because of the model.
+    var errorKind by remember { mutableStateOf<AssistantException.Kind?>(null) }
     val listState = rememberLazyListState()
 
     fun send() {
@@ -64,11 +68,14 @@ fun AssistantScreen(navController: NavController) {
         messages.add(ChatMessage(fromUser = true, text = question))
         input = ""
         thinking = true
-        error = false
+        errorKind = null
         scope.launch {
             runCatching { repo.ask(question) }
                 .onSuccess { messages.add(ChatMessage(fromUser = false, text = it)) }
-                .onFailure { error = true }
+                .onFailure { e ->
+                    errorKind = (e as? AssistantException)?.kind
+                        ?: AssistantException.Kind.UNKNOWN
+                }
             thinking = false
             if (messages.isNotEmpty()) {
                 listState.animateScrollToItem(messages.lastIndex)
@@ -123,9 +130,19 @@ fun AssistantScreen(navController: NavController) {
                 }
             }
         }
-        if (error) {
+        errorKind?.let { kind ->
             Text(
-                stringResource(R.string.assistant_error),
+                stringResource(
+                    when (kind) {
+                        AssistantException.Kind.NO_KEY -> R.string.assistant_error
+                        AssistantException.Kind.INVALID_KEY -> R.string.assistant_error_invalid_key
+                        AssistantException.Kind.NO_INTERNET -> R.string.assistant_error_no_internet
+                        AssistantException.Kind.RATE_LIMITED -> R.string.assistant_error_rate_limited
+                        AssistantException.Kind.MODEL_UNAVAILABLE -> R.string.assistant_error_model
+                        AssistantException.Kind.BLOCKED -> R.string.assistant_error_blocked
+                        AssistantException.Kind.UNKNOWN -> R.string.assistant_error
+                    },
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),

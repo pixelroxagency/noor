@@ -30,6 +30,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -116,6 +117,12 @@ fun HifzScreen(navController: NavController) {
             loading = false
         }
     }
+
+    // Video 2026-12-03: opening Hifz showed only the "pick a surah" form
+    // and a large empty area — it looked broken until "সূরা লোড করুন" was
+    // tapped. Surah 1 is pre-filled, so load it immediately on entry; the
+    // user can still pick another surah and load that instead.
+    LaunchedEffect(Unit) { loadSurah() }
 
     fun newQuizQuestion() {
         if (rangeAyahs.size < 2) return

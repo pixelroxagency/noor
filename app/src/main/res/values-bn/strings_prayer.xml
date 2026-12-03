@@ -69,11 +69,17 @@
     <string name="qaza_total_owed_value">%1$d ওয়াক্ত নামাজ</string>
     <string name="qaza_none_owed">কিছুই বাকি নেই। আলহামদুলিল্লাহ!</string>
     <string name="qaza_made_up">একটি আদায় হয়েছে</string>
+    <string name="qaza_add_one">একটি যোগ করুন</string>
     <string name="qaza_owed_count">%1$d ওয়াক্ত বাকি</string>
     <string name="qaza_how_title">এটি কীভাবে কাজ করে</string>
     <string name="qaza_how_body">কোনো দিন শেষে কোনো নামাজ ছুটে গেলে তা এখানে স্বয়ংক্রিয়ভাবে বাকি হিসেবে যোগ হয়। কাজা হিসেবে পড়ুন, তারপর “একটি আদায় হয়েছে” চাপুন। ট্র্যাকারে নামাজ “কাজা” হিসেবে চিহ্নিত করলেও একটি বাকি নামাজ কমে যায়।</string>
     <string name="qaza_open_tracker">নামাজ ট্র্যাকার খুলুন</string>
+    <string name="widget_description">পরের নামাজ, তার কাউন্টডাউন, এবং আজকের ফজর ও মাগরিবের সময় দেখায়।</string>
     <string name="widget_title">হোম-স্ক্রিন উইজেট</string>
+    <string name="widget_refresh_button">উইজেট এখনই রিফ্রেশ করুন</string>
+    <string name="widget_refreshed">উইজেট রিফ্রেশ হয়েছে।</string>
+    <string name="widget_pin_requested">উইজেটের অনুরোধ পাঠানো হয়েছে — হোম স্ক্রিনে নিশ্চিত করুন।</string>
+    <string name="widget_pin_unsupported">আপনার লঞ্চার অ্যাপের ভেতর থেকে উইজেট যোগ করতে পারে না। হোম স্ক্রিনের খালি জায়গায় দীর্ঘক্ষণ চাপ দিন।</string>
     <string name="widget_preview_label">লাইভ প্রিভিউ</string>
     <string name="widget_add_button">হোম স্ক্রিনে উইজেট যোগ করুন</string>
     <string name="widget_add_hint">কিছু না দেখালে হোম স্ক্রিনের খালি জায়গায় দীর্ঘক্ষণ চাপ দিন।</string>

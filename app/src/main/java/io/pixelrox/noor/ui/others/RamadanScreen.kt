@@ -7,13 +7,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -167,6 +171,15 @@ fun RamadanScreen(navController: NavController) {
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                         )
                     }
+                    item {
+                        val fastedThisMonth = monthDays.orEmpty().count { fasted.contains(it.date.toString()) }
+                        Text(
+                            stringResource(R.string.ramadan_fasted_count, fastedThisMonth),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                        )
+                    }
                     items(monthDays.orEmpty()) { d ->
                         val key = d.date.toString()
                         val status = when {
@@ -174,27 +187,65 @@ fun RamadanScreen(navController: NavController) {
                             missed.contains(key) -> false
                             else -> null
                         }
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically,
+                        // One card per day with two real toggle chips (on/off
+                        // like the prayer tracker). The old two plain text
+                        // buttons looked like labels, not controls, and Boss
+                        // reported there was no on/off option at all.
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 4.dp),
                         ) {
-                            Text(
-                                d.date.format(DateTimeFormatter.ofPattern("dd MMM")) +
-                                    "  (${d.hijriDay} ${d.hijriMonthEn})",
-                                style = MaterialTheme.typography.bodyLarge,
-                                modifier = Modifier.weight(1f),
-                            )
-                            TextButton(onClick = { scope.launch { repo.mark(d.date, if (status == true) null else true) } }) {
-                                Text(
-                                    stringResource(R.string.ramadan_fasted),
-                                    color = if (status == true) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            TextButton(onClick = { scope.launch { repo.mark(d.date, if (status == false) null else false) } }) {
-                                Text(
-                                    stringResource(R.string.ramadan_missed),
-                                    color = if (status == false) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
+                            Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Column {
+                                    Text(
+                                        d.date.format(DateTimeFormatter.ofPattern("dd MMM yyyy")),
+                                        style = MaterialTheme.typography.titleMedium,
+                                    )
+                                    Text(
+                                        "${d.hijriDay} ${d.hijriMonthEn} ${d.hijriYear}",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    FilterChip(
+                                        selected = status == true,
+                                        onClick = {
+                                            scope.launch {
+                                                repo.mark(d.date, if (status == true) null else true)
+                                            }
+                                        },
+                                        label = { Text(stringResource(R.string.ramadan_fasted)) },
+                                        leadingIcon = if (status == true) {
+                                            {
+                                                Icon(
+                                                    Icons.Filled.Check,
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(18.dp),
+                                                )
+                                            }
+                                        } else null,
+                                    )
+                                    FilterChip(
+                                        selected = status == false,
+                                        onClick = {
+                                            scope.launch {
+                                                repo.mark(d.date, if (status == false) null else false)
+                                            }
+                                        },
+                                        label = { Text(stringResource(R.string.ramadan_missed)) },
+                                        leadingIcon = if (status == false) {
+                                            {
+                                                Icon(
+                                                    Icons.Filled.Check,
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(18.dp),
+                                                )
+                                            }
+                                        } else null,
+                                    )
+                                }
                             }
                         }
                     }

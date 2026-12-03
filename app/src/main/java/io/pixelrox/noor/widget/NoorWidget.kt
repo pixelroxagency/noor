@@ -11,6 +11,7 @@ import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
@@ -33,6 +34,8 @@ import io.pixelrox.noor.data.model.PrayerDay
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Glance home-screen widget: next prayer name + live countdown (as of the
@@ -43,24 +46,45 @@ import java.time.LocalTime
  * widgets cannot tick every second, so the countdown is the remaining time
  * at the last update (at most ~30 min stale via updatePeriodMillis, and
  * refreshed daily / on alarm reschedule).
+ *
+ * Placement fix: the provider info now supplies initialLayout/previewLayout
+ * (res/layout/widget_initial.xml) — without them several launchers could
+ * not place the widget at all. provideGlance also no longer blocks
+ * indefinitely on the network: the fetch is capped at 10 s, and if it
+ * fails the widget still renders (fallback with the saved city) instead of
+ * staying blank.
  */
 class NoorWidget : GlanceAppWidget() {
 
+    override val sizeMode: SizeMode = SizeMode.Exact
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val today = LocalDate.now()
-        val day = runCatching { NoorDeps.prayerRepository.getDay(today) }.getOrNull()
-        val tomorrow = runCatching { NoorDeps.prayerRepository.getDay(today.plusDays(1)) }.getOrNull()
+        val city = runCatching { NoorDeps.settingsRepository.settings.first().city }
+            .getOrNull().orEmpty()
+        // Cap the network fetch: Glance gives the widget only a short time
+        // to render, and a slow/offline fetch used to leave it blank.
+        val day = withTimeoutOrNull(10_000) {
+            runCatching { NoorDeps.prayerRepository.getDay(today) }.getOrNull()
+        }
+        val tomorrow = if (day != null) {
+            withTimeoutOrNull(10_000) {
+                runCatching { NoorDeps.prayerRepository.getDay(today.plusDays(1)) }.getOrNull()
+            }
+        } else {
+            null
+        }
         provideContent {
             if (day == null) {
-                WidgetFallback()
+                WidgetFallback(city)
             } else {
-                WidgetContent(day, tomorrow)
+                WidgetContent(day, tomorrow, city)
             }
         }
     }
 
     @Composable
-    private fun WidgetFallback() {
+    private fun WidgetFallback(city: String) {
         Column(
             modifier = GlanceModifier
                 .fillMaxSize()
@@ -78,14 +102,18 @@ class NoorWidget : GlanceAppWidget() {
                 ),
             )
             Text(
-                text = "Prayer times unavailable",
+                text = if (city.isNotBlank()) city else "Prayer times unavailable",
                 style = TextStyle(color = ColorProvider(Color.White), fontSize = 16.sp),
+            )
+            Text(
+                text = "Tap to open",
+                style = TextStyle(color = ColorProvider(Color(0xFFC9A227)), fontSize = 13.sp),
             )
         }
     }
 
     @Composable
-    private fun WidgetContent(day: PrayerDay, tomorrow: PrayerDay?) {
+    private fun WidgetContent(day: PrayerDay, tomorrow: PrayerDay?, city: String) {
         val now = LocalDateTime.now()
         val next = nextPrayer(day, tomorrow, now)
         val (nextName, countdown) = if (next != null) {
@@ -113,7 +141,7 @@ class NoorWidget : GlanceAppWidget() {
                 .clickable(actionStartActivity<MainActivity>()),
         ) {
             Text(
-                text = "Noor",
+                text = if (city.isNotBlank()) "Noor · $city" else "Noor",
                 style = TextStyle(
                     color = ColorProvider(Color(0xFFC9A227)),
                     fontSize = 14.sp,

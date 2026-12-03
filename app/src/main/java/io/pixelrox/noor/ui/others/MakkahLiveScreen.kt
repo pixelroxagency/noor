@@ -1,12 +1,5 @@
 package io.pixelrox.noor.ui.others
 
-import android.annotation.SuppressLint
-import android.content.Intent
-import android.net.Uri
-import android.view.ViewGroup
-import android.webkit.WebChromeClient
-import android.webkit.WebView
-import android.webkit.WebViewClient
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,33 +21,58 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
 import androidx.navigation.NavController
 import io.pixelrox.noor.R
 import io.pixelrox.noor.ui.components.NoorTopBar
 
 /**
- * Makkah Live / Madinah Live: WebView loading the Saudi Quran TV /
- * Sunnah TV live streams as YouTube live embeds. Streams load only when
- * the user taps (tap-to-load), so no data is used before then.
+ * Makkah Live / Madinah Live — played INSIDE the app with ExoPlayer
+ * (Media3), no WebView and no YouTube. The streams are the official
+ * Saudi Broadcasting Authority feeds (Quran TV from Makkah, Sunnah TV
+ * from Madinah) served as HLS.
  *
- * NOTE: live playback must be verified on a real phone — YouTube live
- * embed IDs change. Makkah uses the widely-shared live embed; no verified
- * YouTube embed ID for the Madinah (Sunnah TV) stream was available, so
- * the Madinah tab loads the live hub page (meccamadinahconnect.com/live)
- * in the WebView instead of a guessed embed ID. If a stream does not
- * load, the fallback button opens that page in the browser.
+ * URLs verified 2026-12-03: both return HTTP 200 with a valid HLS
+ * master playlist (checked live from this machine). The old
+ * m.live.net.sa direct URLs are dead (HTTP 404) and every live site
+ * embeds YouTube — that is why the previous WebView showed YouTube's
+ * "Video player configuration" error 153. Do not go back to YouTube.
+ *
+ * Tap-to-load: nothing streams until the user taps, so no data is used
+ * before then. If a stream fails, an error with a Retry button shows.
  */
-private const val MAKKAH_EMBED = "https://www.youtube.com/embed/j5a0jTc9S10"
-private const val MADINAH_EMBED = "https://meccamadinahconnect.com/live"
-private const val FALLBACK_URL = "https://meccamadinahconnect.com/live"
+private const val MAKKAH_HLS = "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8"
+private const val MADINAH_HLS = "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8"
 
-@SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun MakkahLiveScreen(navController: NavController) {
     val context = LocalContext.current
     var tab by remember { mutableStateOf(0) } // 0 = Makkah, 1 = Madinah
     var loaded by remember { mutableStateOf(false) }
-    val url = if (tab == 0) MAKKAH_EMBED else MADINAH_EMBED
+    var loadError by remember { mutableStateOf(false) }
+    val url = if (tab == 0) MAKKAH_HLS else MADINAH_HLS
+
+    val player = remember {
+        ExoPlayer.Builder(context).build().apply {
+            addListener(object : Player.Listener {
+                override fun onPlayerError(error: PlaybackException) {
+                    loadError = true
+                }
+            })
+        }
+    }
+    DisposableEffect(Unit) { onDispose { player.release() } }
+
+    fun loadStream() {
+        loadError = false
+        player.setMediaItem(MediaItem.fromUri(url))
+        player.prepare()
+        player.playWhenReady = true
+    }
 
     Column(modifier = Modifier.fillMaxSize()) {
         NoorTopBar(stringResource(R.string.makkah_title), navController)
@@ -64,11 +83,11 @@ fun MakkahLiveScreen(navController: NavController) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Button(
-                onClick = { tab = 0; loaded = false },
+                onClick = { tab = 0; loaded = false; loadError = false },
                 modifier = Modifier.weight(1f),
             ) { Text(stringResource(R.string.makkah_tab)) }
             OutlinedButton(
-                onClick = { tab = 1; loaded = false },
+                onClick = { tab = 1; loaded = false; loadError = false },
                 modifier = Modifier.weight(1f),
             ) { Text(stringResource(R.string.makkah_madinah_tab)) }
         }
@@ -79,16 +98,11 @@ fun MakkahLiveScreen(navController: NavController) {
                     .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Button(onClick = { loaded = true }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.makkah_tap_to_load))
-                }
-                OutlinedButton(
-                    onClick = {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FALLBACK_URL)))
-                    },
+                Button(
+                    onClick = { loaded = true; loadStream() },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text(stringResource(R.string.makkah_open_browser))
+                    Text(stringResource(R.string.makkah_tap_to_load))
                 }
                 Text(
                     stringResource(R.string.makkah_verify_note),
@@ -96,24 +110,40 @@ fun MakkahLiveScreen(navController: NavController) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+        } else if (loadError) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Text(
+                    stringResource(R.string.makkah_error),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
+                Button(
+                    onClick = { loadStream() },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(R.string.retry))
+                }
+            }
         } else {
             AndroidView(
                 factory = { ctx ->
-                    WebView(ctx).apply {
-                        layoutParams = ViewGroup.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                        )
-                        settings.javaScriptEnabled = true
-                        settings.domStorageEnabled = true
-                        settings.mediaPlaybackRequiresUserGesture = false
-                        webViewClient = WebViewClient()
-                        webChromeClient = WebChromeClient()
-                        loadUrl(url)
+                    PlayerView(ctx).apply {
+                        this.player = player
+                        useController = true
                     }
                 },
-                update = { webView ->
-                    if (webView.url != url) webView.loadUrl(url)
+                update = { view ->
+                    // Tab switched while loaded: point the same player at
+                    // the other city's stream.
+                    if (player.currentMediaItem?.localConfiguration?.uri.toString() != url) {
+                        loadStream()
+                    }
+                    view.player = player
                 },
                 modifier = Modifier.fillMaxSize(),
             )

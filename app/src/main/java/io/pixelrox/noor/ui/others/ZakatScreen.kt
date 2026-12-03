@@ -57,9 +57,10 @@ fun ZakatScreen(navController: NavController) {
     var silverPrice by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<ZakatRecord?>(null) }
     var savedNote by remember { mutableStateOf(false) }
+    var calcError by remember { mutableStateOf(false) }
 
     val money = remember { NumberFormat.getNumberInstance().apply { maximumFractionDigits = 2 } }
-    fun num(text: String): Double = text.toDoubleOrNull()?.coerceAtLeast(0.0) ?: 0.0
+    fun num(text: String): Double = normalizeDigits(text).toDoubleOrNull()?.coerceAtLeast(0.0) ?: 0.0
     val totalAssets = num(cash) + num(goldGrams) * num(goldPrice) + num(silverGrams) * num(silverPrice)
     val nisab = minOf(
         ZakatRepository.GOLD_NISAB_GRAMS * num(goldPrice),
@@ -96,19 +97,37 @@ fun ZakatScreen(navController: NavController) {
                     Button(
                         onClick = {
                             savedNote = false
+                            calcError = false
                             scope.launch {
-                                result = repo.calculate(
-                                    cash = num(cash),
-                                    goldGrams = num(goldGrams),
-                                    silverGrams = num(silverGrams),
-                                    goldPrice = num(goldPrice),
-                                    silverPrice = num(silverPrice),
-                                )
-                                savedNote = true // calculate() also saves to history
+                                // A failed save must show an error, never
+                                // crash the app (reported 2026-12-03: the
+                                // app closed when "Calculate" was tapped).
+                                runCatching {
+                                    repo.calculate(
+                                        cash = num(cash),
+                                        goldGrams = num(goldGrams),
+                                        silverGrams = num(silverGrams),
+                                        goldPrice = num(goldPrice),
+                                        silverPrice = num(silverPrice),
+                                    )
+                                }.onSuccess {
+                                    result = it
+                                    savedNote = true // calculate() also saves to history
+                                }.onFailure {
+                                    calcError = true
+                                }
                             }
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text(stringResource(R.string.zakat_calculate)) }
+                    if (calcError) {
+                        Text(
+                            stringResource(R.string.zakat_error),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.padding(top = 8.dp),
+                        )
+                    }
                 }
             }
             result?.let { r ->
@@ -171,10 +190,29 @@ fun ZakatScreen(navController: NavController) {
 private fun ZakatField(label: String, value: String, onChange: (String) -> Unit) {
     OutlinedTextField(
         value = value,
-        onValueChange = { if (it.isEmpty() || it.toDoubleOrNull() != null) onChange(it) },
+        onValueChange = { if (it.isEmpty() || normalizeDigits(it).toDoubleOrNull() != null) onChange(it) },
         label = { Text(label) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         modifier = Modifier.fillMaxWidth(),
     )
+}
+
+/**
+ * Bengali (০-৯) and Arabic-Indic (٠-٩) digits to Latin digits, so amounts
+ * typed on a Bengali keyboard parse — the old filter rejected them, so a
+ * Bengali-digit amount could not be entered at all. Commas (thousands
+ * separators) are dropped; "." stays the decimal separator.
+ */
+private fun normalizeDigits(text: String): String {
+    val sb = StringBuilder(text.length)
+    for (ch in text) {
+        when (ch) {
+            in '০'..'৯' -> sb.append('0' + (ch - '০'))
+            in '٠'..'٩' -> sb.append('0' + (ch - '٠'))
+            ',' -> Unit // thousands separator: drop
+            else -> sb.append(ch)
+        }
+    }
+    return sb.toString()
 }

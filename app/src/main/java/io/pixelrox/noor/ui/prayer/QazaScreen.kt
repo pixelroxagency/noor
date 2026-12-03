@@ -17,6 +17,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -41,7 +42,9 @@ import kotlinx.coroutines.launch
 /**
  * Qaza ledger: prayers missed at the end of a day are added automatically
  * (see [TrackerRepository.settlePastDays]); tapping "Made up one" clears
- * one owed prayer of that kind.
+ * one owed prayer of that kind. Missed prayers from before the app was
+ * installed (or untracked days) are added by hand with the "+" button —
+ * the tracker itself can only clear what is owed, never add to it.
  */
 @Composable
 fun QazaScreen(navController: NavController) {
@@ -105,7 +108,6 @@ fun QazaScreen(navController: NavController) {
 
             for (prayer in TRACKED_PRAYERS) {
                 val owed = qaza[prayer] ?: 0
-                if (owed <= 0) continue
                 Spacer(Modifier.height(8.dp))
                 Card(
                     modifier = Modifier
@@ -130,11 +132,26 @@ fun QazaScreen(navController: NavController) {
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        Button(onClick = {
+                        // Add one owed prayer by hand (missed before the
+                        // app was installed, or on an untracked day).
+                        // Every prayer is shown, not just the ones with
+                        // something owed, so there is always a place to add.
+                        OutlinedButton(onClick = {
                             scope.launch {
-                                NoorDeps.trackerRepository.markQadaMadeUp(prayer)
+                                NoorDeps.trackerRepository.addQaza(prayer)
                             }
                         }) {
+                            Text(stringResource(R.string.qaza_add_one))
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Button(
+                            onClick = {
+                                scope.launch {
+                                    NoorDeps.trackerRepository.markQadaMadeUp(prayer)
+                                }
+                            },
+                            enabled = owed > 0,
+                        ) {
                             Text(stringResource(R.string.qaza_made_up))
                         }
                     }

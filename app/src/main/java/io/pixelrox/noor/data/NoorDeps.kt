@@ -10,6 +10,7 @@ import io.pixelrox.noor.data.api.TafsirService
 import io.pixelrox.noor.data.api.WordByWordService
 import io.pixelrox.noor.data.api.createAladhanService
 import io.pixelrox.noor.data.api.createHadithService
+import io.pixelrox.noor.data.api.createOverpassMirrorService
 import io.pixelrox.noor.data.api.createOverpassService
 import io.pixelrox.noor.data.api.createQuranService
 import io.pixelrox.noor.data.api.createTafsirService
@@ -39,6 +40,7 @@ object NoorDeps {
     val wordByWord: WordByWordService by lazy { createWordByWordService() }
     val hadith: HadithService by lazy { createHadithService() }
     val overpass: OverpassService by lazy { createOverpassService() }
+    val overpassMirror: OverpassService by lazy { createOverpassMirrorService() }
 
     val gemini: GeminiService by lazy {
         Retrofit.Builder()
@@ -49,7 +51,7 @@ object NoorDeps {
     }
 
     val prayerRepository: PrayerRepository by lazy {
-        PrayerRepository(aladhan, settingsRepository)
+        PrayerRepository(aladhan, settingsRepository, appContext.filesDir)
     }
     val quranRepository: QuranRepository by lazy {
         QuranRepository(quran, tafsir, wordByWord, appContext)

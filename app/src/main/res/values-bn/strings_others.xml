@@ -28,6 +28,8 @@
     <string name="others_hajj_desc">ধাপে ধাপে নিয়ম</string>
     <string name="others_makkah">মক্কা লাইভ</string>
     <string name="others_makkah_desc">হারামাইন থেকে সরাসরি</string>
+    <string name="others_landmarks">ইসলামিক দর্শনীয় স্থান</string>
+    <string name="others_landmarks_desc">দেশ অনুযায়ী ঐতিহাসিক স্থান</string>
     <string name="others_learn">নামাজ শিখুন</string>
     <string name="others_learn_desc">ধাপে ধাপে নামাজের গাইড</string>
     <string name="others_assistant">ইসলামিক AI সহকারী</string>
@@ -61,6 +63,7 @@
     <string name="zakat_below_nisab">আপনার সম্পদ নিসাবের নিচে, তাই জাকাত দিতে হবে না।</string>
     <string name="zakat_save">ইতিহাসে সংরক্ষণ করুন</string>
     <string name="zakat_saved">ইতিহাসে সংরক্ষিত হয়েছে।</string>
+    <string name="zakat_error">হিসাব সংরক্ষণ করা যায়নি। সংখ্যাগুলো দেখে আবার চেষ্টা করুন।</string>
     <string name="zakat_history">ইতিহাস</string>
     <string name="zakat_history_empty">এখনো কোনো জাকাতের হিসাব সংরক্ষিত হয়নি।</string>
     <string name="zakat_price_note">আজকের সোনা ও রুপার প্রতি গ্রামের দাম নিজে লিখুন — কোনো লাইভ দাম আনা হয় না।</string>
@@ -68,6 +71,7 @@
     <string name="zakat_record_date">%1$s</string>
     <string name="mosques_title">কাছের মসজিদ</string>
     <string name="mosques_empty">৫ কিমি-র মধ্যে কোনো মসজিদ পাওয়া যায়নি। অন্য অবস্থান থেকে আবার চেষ্টা করুন।</string>
+    <string name="nearby_cached_note">শেষবারের সংরক্ষিত তালিকা দেখানো হচ্ছে — এখন সংযোগ নেই। অনলাইনে এলে আবার চেষ্টা করুন।</string>
     <string name="mosques_directions">পথ দেখান</string>
     <string name="mosques_source_note">OpenStreetMap (Overpass) থেকে লাইভ তালিকা। ওয়েব অ্যাপ এই উৎস থেকে ঢাকার ২৫টি আসল মসজিদ যাচাই করেছে।</string>
     <string name="mosques_distance_km">%1$s কিমি</string>
@@ -86,6 +90,11 @@
     <string name="ramadan_not_ramadan">এখন রমজান নয় — নিচের কাউন্টডাউন আনুমানিক।</string>
     <string name="ramadan_tracker_title">রোজা ট্র্যাকার</string>
     <string name="ramadan_tracker_note">রোজা রেখেছেন বা রাখেননি চিহ্নিত করতে দিনে ট্যাপ করুন। এই ডিভাইসে সংরক্ষিত হয়।</string>
+    <string name="ramadan_fasted_count">এই মাসে %1$d দিন রোজা রেখেছেন</string>
+    <string name="landmarks_title">ইসলামিক দর্শনীয় স্থান</string>
+    <string name="landmarks_select_country">দেশ নির্বাচন করুন</string>
+    <string name="landmarks_maps_button">গুগল ম্যাপে দেখুন</string>
+    <string name="landmarks_count">%1$dটি স্থান</string>
     <string name="hajj_title">হজ ও ওমরাহ গাইড</string>
     <string name="hajj_steps_title">হজের ধাপ</string>
     <string name="hajj_umrah_title">ওমরাহর ধাপ</string>
@@ -95,7 +104,8 @@
     <string name="makkah_madinah_tab">মদিনা</string>
     <string name="makkah_tap_to_load">লাইভ স্ট্রিম লোড করতে ট্যাপ করুন</string>
     <string name="makkah_open_browser">বরং ব্রাউজারে খুলুন</string>
-    <string name="makkah_verify_note">লাইভ চালানো আসল ফোনে যাচাই করতে হবে। এখানে স্ট্রিম না চললে ব্রাউজার লিংক ব্যবহার করুন (meccamadinahconnect.com/live)।</string>
+    <string name="makkah_verify_note">লাইভ ভিডিওতে মোবাইল ডেটা খরচ হয় (প্রতি ঘণ্টায় প্রায় ০.৫–১.৫ জিবি)। স্ট্রিম অ্যাপের ভেতরেই চলে — ইউটিউব বা ব্রাউজার লাগে না।</string>
+    <string name="makkah_error">লাইভ স্ট্রিম লোড করা যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।</string>
     <string name="learn_title">নামাজ শিখুন</string>
     <string name="learn_hanafi_note">হানাফি পদ্ধতি অনুসরণ করে ধাপে ধাপে গাইড।</string>
     <string name="learn_fatiha">সূরা আল-ফাতিহা — শুনে শিখুন</string>

@@ -34,6 +34,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -82,7 +83,7 @@ import kotlinx.coroutines.launch
  */
 @OptIn(FlowPreview::class)
 @Composable
-fun SurahReaderScreen(navController: NavController, surahNumber: Int) {
+fun SurahReaderScreen(navController: NavController, surahNumber: Int, targetAyah: Int = 0) {
     val context = LocalContext.current
     val repository = NoorDeps.quranRepository
     val downloadRepository = NoorDeps.downloadRepository
@@ -124,9 +125,22 @@ fun SurahReaderScreen(navController: NavController, surahNumber: Int) {
 
     LaunchedEffect(surahNumber) { load() }
 
-    // Jump to the last-read ayah once the surah is loaded.
+    // Jump to the last-read ayah ONCE, when the surah first loads.
+    // (Video 2026-12-03: the reader opened with a large empty gap above
+    // Ayah 1. Re-running scrollToItem on every ayahs recomposition could
+    // yank the list after it had already settled, so this now runs once.)
+    // A search can pass a target ayah instead: then the reader opens
+    // scrolled straight to that ayah, not to the last-read one.
+    var jumpedToLastRead by remember { mutableStateOf(false) }
     LaunchedEffect(ayahs) {
+        if (jumpedToLastRead) return@LaunchedEffect
         val list = ayahs ?: return@LaunchedEffect
+        jumpedToLastRead = true
+        if (targetAyah in 1..list.size) {
+            val index = targetAyah - 1
+            if (index > 0) listState.scrollToItem(index)
+            return@LaunchedEffect
+        }
         val (lastSurah, lastAyah) = runCatching { repository.getLastRead() }
             .getOrNull() ?: (1 to 1)
         if (lastSurah == surahNumber) {
@@ -165,16 +179,13 @@ fun SurahReaderScreen(navController: NavController, surahNumber: Int) {
             else -> {
                 val list = ayahs!!
                 Column(modifier = Modifier.fillMaxSize().padding(padding)) {
-                    // ---- header: bismillah + playback / download controls
+                    // ---- header: playback / download controls
+                    // No separate Bismillah line: the Uthmani ayah text for
+                    // Ayah 1 already starts with the Bismillah (video
+                    // 2026-12-03, Surah 108: it appeared twice — once as
+                    // this header and once inside Ayah 1). Surah 1 is
+                    // unaffected: its Ayah 1 IS the Bismillah.
                     Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        if (surahNumber != 1 && surahNumber != 9) {
-                            Text(
-                                stringResource(R.string.quran_bismillah),
-                                style = QuranArabicStyle,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
-                            )
-                        }
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -206,7 +217,10 @@ fun SurahReaderScreen(navController: NavController, surahNumber: Int) {
                                     ),
                                 )
                             }
-                            IconButton(onClick = { AudioPlayerState.stop(context) }) {
+                            // FilledTonalIconButton (not a bare IconButton):
+                            // the bare Stop icon rendered as a tiny solid
+                            // black square with no visible button around it.
+                            FilledTonalIconButton(onClick = { AudioPlayerState.stop(context) }) {
                                 Icon(Icons.Filled.Stop, contentDescription = stringResource(R.string.quran_stop))
                             }
                             Spacer(Modifier.weight(1f))
@@ -216,6 +230,11 @@ fun SurahReaderScreen(navController: NavController, surahNumber: Int) {
                                 Text(stringResource(R.string.quran_word_by_word))
                             }
                         }
+                        // Both buttons share the row equally (weight 1f, one
+                        // line each). Before this, their long Bengali labels
+                        // measured at intrinsic width, so the second button
+                        // was pushed off the right edge of the screen and the
+                        // first button wrapped to two lines (video 2026-12-03).
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier.padding(top = 8.dp),
@@ -235,6 +254,7 @@ fun SurahReaderScreen(navController: NavController, surahNumber: Int) {
                                     }
                                 },
                                 enabled = !hasOfflineText,
+                                modifier = Modifier.weight(1f),
                             ) {
                                 Icon(Icons.Filled.Download, contentDescription = null)
                                 Spacer(Modifier.width(4.dp))
@@ -243,6 +263,7 @@ fun SurahReaderScreen(navController: NavController, surahNumber: Int) {
                                         if (hasOfflineText) R.string.quran_downloaded_text
                                         else R.string.quran_download_text,
                                     ),
+                                    maxLines = 1,
                                 )
                             }
                             OutlinedButton(
@@ -264,6 +285,7 @@ fun SurahReaderScreen(navController: NavController, surahNumber: Int) {
                                     }
                                 },
                                 enabled = !hasOfflineAudio && audioDownloadProgress == null,
+                                modifier = Modifier.weight(1f),
                             ) {
                                 Icon(Icons.Filled.Download, contentDescription = null)
                                 Spacer(Modifier.width(4.dp))
@@ -272,6 +294,7 @@ fun SurahReaderScreen(navController: NavController, surahNumber: Int) {
                                         if (hasOfflineAudio) R.string.quran_downloaded_audio
                                         else R.string.quran_download_audio,
                                     ),
+                                    maxLines = 1,
                                 )
                             }
                         }

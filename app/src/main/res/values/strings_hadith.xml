@@ -15,4 +15,8 @@
     <string name="hadith_next">Next</string>
     <string name="hadith_loading">Loading hadiths…</string>
     <string name="hadith_empty">No hadiths on this page.</string>
+    <string name="hadith_search_book">Collection</string>
+    <string name="hadith_search_number">Hadith number</string>
+    <string name="hadith_search_go">Go to hadith</string>
+    <string name="hadith_search_number_invalid">Enter a number between 1 and %1$d</string>
 </resources>

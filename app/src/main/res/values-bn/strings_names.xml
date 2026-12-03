@@ -9,4 +9,13 @@
     <string name="names_empty">আপনার খোঁজের সাথে কোনো নাম মেলেনি।</string>
     <string name="names_tts_note">উচ্চারণ আপনার ডিভাইসে আরবিতে বলা হয় (টেক্সট-টু-স্পিচ), কারণ নামের API-তে অডিও নেই।</string>
     <string name="names_tts_unavailable">এই ডিভাইসে আরবি কণ্ঠ নেই, তাই উচ্চারণের অডিও চালানো যাবে না।</string>
+    <string name="names_reciter">কারি</string>
+    <string name="names_reciter_alafasy">মিশারী রাশিদ আল-আফাসি</string>
+    <string name="names_reciter_alt">বিকল্প কণ্ঠ</string>
+    <string name="names_play_all">৯৯টি নাম একসাথে শুনুন</string>
+    <string name="names_pause">থামান</string>
+    <string name="names_resume">আবার চালান</string>
+    <string name="names_stop">বন্ধ করুন</string>
+    <string name="names_reciter_note">নির্বাচিত কারির আসল কণ্ঠে ৯৯টি নাম একসাথে বাজবে। আগে কারি বাছুন, তারপর চালান।</string>
+    <string name="names_audio_error">অডিও চালানো যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।</string>
 </resources>

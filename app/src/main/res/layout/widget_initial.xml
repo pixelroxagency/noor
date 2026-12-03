@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Static placeholder for the Noor home-screen widget.
+  Android REQUIRES an initialLayout for every app widget: the launcher
+  inflates this layout the moment the widget is placed, BEFORE Glance
+  renders its Compose content. Without it, many launchers (notably Xiaomi /
+  MIUI and Samsung) show a blank widget, fail to place it, or show
+  "Problem loading widget" — which is why the widget could not be added.
+  This file holds no logic and no data; Glance replaces it with the live
+  prayer-times content on the first update, immediately after placement.
+  It is also used as previewLayout so the widget picker shows a real preview.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B3D3A"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Noor"
+        android:textColor="#C9A227"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Next prayer — opening…"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Fajr • Maghrib"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp" />
+
+</LinearLayout>

@@ -110,8 +110,17 @@ fun AladhanDayData.toPrayerDay(): PrayerDay {
 }
 
 fun createAladhanService(): AladhanService {
+    // Generous timeouts: on a slow connection the month calendar is a
+    // 40 KB response and the timetable/Hijri screens used to sit on
+    // "loading" until OkHttp's 10 s default cut the call off.
+    val client = okhttp3.OkHttpClient.Builder()
+        .connectTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+        .readTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+        .writeTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+        .build()
     val retrofit = Retrofit.Builder()
         .baseUrl("https://api.aladhan.com/")
+        .client(client)
         .addConverterFactory(GsonConverterFactory.create())
         .build()
     return retrofit.create(AladhanService::class.java)

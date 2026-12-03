@@ -5,24 +5,26 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -47,6 +49,7 @@ import io.pixelrox.noor.navigation.Routes
 import io.pixelrox.noor.ui.components.ErrorState
 import io.pixelrox.noor.ui.components.LoadingState
 import io.pixelrox.noor.ui.components.NoorTopBar
+import io.pixelrox.noor.ui.components.PremiumSearchBar
 import io.pixelrox.noor.ui.components.SectionTitle
 import io.pixelrox.noor.ui.theme.QuranArabicStyle
 import kotlinx.coroutines.launch
@@ -89,13 +92,11 @@ fun QuranListScreen(navController: NavController) {
         Column(
             modifier = Modifier.fillMaxSize().padding(padding),
         ) {
-            OutlinedTextField(
+            PremiumSearchBar(
                 value = query,
                 onValueChange = { query = it },
+                placeholder = stringResource(R.string.quran_search_hint),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                placeholder = { Text(stringResource(R.string.quran_search_hint)) },
-                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                singleLine = true,
             )
 
             Row(
@@ -115,6 +116,11 @@ fun QuranListScreen(navController: NavController) {
                     modifier = Modifier.weight(1f),
                 ) { Text(stringResource(R.string.quran_khatm)) }
             }
+
+            OutlinedButton(
+                onClick = { navController.navigate(Routes.QURAN_SEARCH) },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            ) { Text(stringResource(R.string.quran_search_advanced)) }
 
             when {
                 error -> ErrorState(stringResource(R.string.quran_error_load), onRetry = ::load)
@@ -191,18 +197,21 @@ private fun SurahRow(surah: SurahInfo, onClick: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        // Number circle: centred with a Box, not a hand-tuned top padding
+        // (the old padding(top = 10.dp) sat the number off-centre).
         Surface(
             modifier = Modifier.size(44.dp),
             shape = CircleShape,
             color = MaterialTheme.colorScheme.surfaceVariant,
         ) {
-            Text(
-                text = surah.number.toString(),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 10.dp),
-            )
+            Box(contentAlignment = Alignment.Center) {
+                Text(
+                    text = surah.number.toString(),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
@@ -219,11 +228,21 @@ private fun SurahRow(surah: SurahInfo, onClick: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Column(horizontalAlignment = Alignment.End) {
+        // Arabic name: one line only, at a size that fits the column.
+        // Before this it used the 24sp/44sp reader style with no width
+        // limit, so long names (e.g. سُورَةُ الْكَوْثَرِ) wrapped to two
+        // lines and the second line crowded the book icon below it —
+        // visible while fast-scrolling the list in the 2026-12-03 video.
+        Column(
+            horizontalAlignment = Alignment.End,
+            modifier = Modifier.widthIn(max = 150.dp),
+        ) {
             Text(
                 surah.nameArabic,
-                style = QuranArabicStyle,
+                style = QuranArabicStyle.copy(fontSize = 20.sp, lineHeight = 28.sp),
                 textAlign = TextAlign.End,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             Icon(
                 Icons.Filled.MenuBook,

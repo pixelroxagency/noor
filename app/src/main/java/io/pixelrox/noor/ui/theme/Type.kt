@@ -68,10 +68,13 @@ val NoorTypography = Typography(
     ),
 )
 
-/** Larger, looser style for Arabic Quran text. */
+/** Larger, looser style for Arabic Quran text. Line height was 44sp;
+ * at that size a two-line ayah left a large empty gap between its lines
+ * (video 2026-12-03, Surah 108 Ayah 1). 36sp keeps the script readable
+ * without the hollow look. */
 val QuranArabicStyle = TextStyle(
     fontFamily = FontFamily.Default,
     fontWeight = FontWeight.Normal,
     fontSize = 24.sp,
-    lineHeight = 44.sp,
+    lineHeight = 36.sp,
 )

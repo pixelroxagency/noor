@@ -49,16 +49,21 @@ fun HalalFoodScreen(navController: NavController) {
     val context = LocalContext.current
     val settings by NoorDeps.settingsRepository.settings
         .collectAsState(initial = NoorDeps.settingsRepository.defaultSettings)
-    val repo = remember { MosqueRepository(NoorDeps.overpass) }
+    val repo = remember {
+        MosqueRepository(NoorDeps.overpass, NoorDeps.overpassMirror, context.filesDir)
+    }
     var places by remember { mutableStateOf<List<HalalPlace>?>(null) }
+    var showingCached by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
     var reloadToken by remember { mutableStateOf(0) }
 
     LaunchedEffect(settings.latitude, settings.longitude, reloadToken) {
         error = false
+        showingCached = false
         places = runCatching {
             repo.nearbyHalalFood(settings.latitude, settings.longitude)
-        }.onFailure { error = true }.getOrNull()
+        }.onSuccess { showingCached = repo.lastResultWasCached }
+            .onFailure { error = true }.getOrNull()
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -69,6 +74,14 @@ fun HalalFoodScreen(navController: NavController) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         )
+        if (showingCached && places != null) {
+            Text(
+                stringResource(R.string.nearby_cached_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+        }
         when {
             error -> ErrorState(stringResource(R.string.error_network)) { reloadToken++ }
             places == null -> LoadingState(stringResource(R.string.loading))

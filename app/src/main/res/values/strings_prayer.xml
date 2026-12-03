@@ -81,13 +81,19 @@
     <string name="qaza_total_owed_value">%1$d prayers</string>
     <string name="qaza_none_owed">Nothing owed. Alhamdulillah!</string>
     <string name="qaza_made_up">Made up one</string>
+    <string name="qaza_add_one">Add one</string>
     <string name="qaza_owed_count">%1$d owed</string>
     <string name="qaza_how_title">How this works</string>
     <string name="qaza_how_body">When a day ends with a prayer still marked missed, it is added here automatically as a prayer you owe. Pray it as qaza, then tap “Made up one” to clear it. Marking a prayer “made up” in the tracker clears one owed prayer too.</string>
     <string name="qaza_open_tracker">Open prayer tracker</string>
 
     <!-- Widget -->
+    <string name="widget_description">Shows the next prayer, its countdown, and today’s Fajr and Maghrib times.</string>
     <string name="widget_title">Home-Screen Widget</string>
+    <string name="widget_refresh_button">Refresh widget now</string>
+    <string name="widget_refreshed">Widget refreshed.</string>
+    <string name="widget_pin_requested">Widget request sent — confirm it on your home screen.</string>
+    <string name="widget_pin_unsupported">Your launcher does not support adding widgets from inside the app. Long-press an empty area on your home screen instead.</string>
     <string name="widget_preview_label">Live preview</string>
     <string name="widget_add_button">Add widget to home screen</string>
     <string name="widget_add_hint">If nothing appears, long-press an empty area on your home screen instead.</string>

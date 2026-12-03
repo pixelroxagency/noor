@@ -15,4 +15,8 @@
     <string name="hadith_next">পরেরটি</string>
     <string name="hadith_loading">হাদিস লোড হচ্ছে…</string>
     <string name="hadith_empty">এই পৃষ্ঠায় কোনো হাদিস নেই।</string>
+    <string name="hadith_search_book">সংকলন</string>
+    <string name="hadith_search_number">হাদিস নম্বর</string>
+    <string name="hadith_search_go">হাদিসে যান</string>
+    <string name="hadith_search_number_invalid">১ থেকে %1$d-এর মধ্যে নম্বর লিখুন</string>
 </resources>
