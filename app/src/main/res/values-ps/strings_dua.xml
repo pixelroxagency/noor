@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_title">دعاګانې او اذکار</string>
+    <string name="dua_category_all">ټولې</string>
+    <string name="dua_category_morning">سهار</string>
+    <string name="dua_category_evening">ماښام</string>
+    <string name="dua_category_quran">قرآني دعاګانې</string>
+    <string name="dua_category_daily">ورځنۍ</string>
+    <string name="dua_category_favourites">خوښې</string>
+    <string name="dua_repeat">%1$d ځلې تکرار کړئ</string>
+    <string name="dua_source">سرچینه: %1$s</string>
+    <string name="dua_meaning">معنی</string>
+    <string name="dua_favourite">خوښ</string>
+    <string name="dua_remove_favourite">له خوښو څخه لرې کړئ</string>
+    <string name="dua_no_favourites">تر اوسه هېڅ خوښه دعا نشته. پر یوې دعا زړه کېکاږئ څو دلته یې خوندي کړئ.</string>
+    <string name="dua_empty_category">په دې ډلبندۍ کې هېڅ دعا نشته.</string>
+</resources>

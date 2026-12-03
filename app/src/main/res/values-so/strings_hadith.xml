@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hadith_title">Xadiis</string>
+    <string name="hadith_books_title">Buugaagta Xadiiska</string>
+    <string name="hadith_books_subtitle">Ka akhri ururinta saxda ah</string>
+    <string name="hadith_count">Xadiisyo %1$d</string>
+    <string name="hadith_number">Xadiis %1$d</string>
+    <string name="hadith_page_of">Bogga %1$d ee %2$d</string>
+    <string name="hadith_english_fallback">Tarjumaad Ingiriisi — tarjumaad Bangla ah looma hayo xadiiskan</string>
+    <string name="hadith_download_page">Soo dejiso si aad offline u akhrido</string>
+    <string name="hadith_downloaded">La soo dejiyay si aad offline u akhrido</string>
+    <string name="hadith_downloading">Waa la soo dejinayaa…</string>
+    <string name="hadith_offline_copy">Waxaa la muujinayaa nuqulka offline ee la soo dejiyay</string>
+    <string name="hadith_previous">Hore</string>
+    <string name="hadith_next">Xiga</string>
+    <string name="hadith_loading">Xadiisyo waa la soo dejinayaa…</string>
+    <string name="hadith_empty">Boggan xadiisyo kuma jiraan.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">اسلامي مصنوعي مرستیال</string>
+    <string name="assistant_welcome">السلام علیکم! په بنګالي ژبه کومه اسلامي پوښتنه وکړئ — زه به د قرآن او حدیث په سرچینو سره ځواب درکړم.</string>
+    <string name="assistant_hint">په بنګالي ژبه پوښتنه وکړئ…</string>
+    <string name="assistant_send">واستوئ</string>
+    <string name="assistant_thinking">فکر کوم…</string>
+    <string name="assistant_disclaimer">ځوابونه د مصنوعي ځیرکتیا له خوا جوړېږي او کېدای شي تېروتنې ولري. د فتوا او مهمو چارو لپاره له یوه وړ عالم سره مشوره وکړئ.</string>
+    <string name="assistant_no_key">د مرستیال کارولو لپاره په ترتیباتو کې خپله وړیا Gemini API کیلي زیاته کړئ.</string>
+    <string name="assistant_no_key_button">ترتیبات پرانیځئ</string>
+    <string name="assistant_error">ځواب ترلاسه نه شو. خپل پیوستون او API کیلي وګورئ، بیا هڅه وکړئ.</string>
+    <string name="assistant_you">تاسو</string>
+    <string name="assistant_ai">د نور مرستیال</string>
+</resources>

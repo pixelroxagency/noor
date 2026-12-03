@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Widget provider info. NOTE (AI Studio compatibility): previewLayout and
+  initialLayout were intentionally REMOVED — Google AI Studio supports
+  Kotlin + Jetpack Compose only, no XML layouts. The widget itself is
+  100% Glance/Compose (see widget/NoorWidget.kt); Glance renders its
+  content on the first update, which happens immediately when the widget
+  is placed, so no placeholder layout is needed. If you ever need the
+  classic placeholder back (e.g. for the widget picker preview), restore
+  res/layout/widget_preview.xml (a copy is kept at /tmp/noor-widget_preview.xml.bak
+  on the author's machine) and re-add:
+      android:previewLayout="@layout/widget_preview"
+      android:initialLayout="@layout/widget_preview"
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="3"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:description="@string/widget_name"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />

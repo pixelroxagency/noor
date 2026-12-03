@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasbih_title">Tesbih</string>
+    <string name="tasbih_subtitle">Zikir</string>
+    <string name="tasbih_today_total">Bugünkü toplam</string>
+    <string name="tasbih_tap_to_count">Saymak için dokunun</string>
+    <string name="tasbih_count">%1$d</string>
+    <string name="tasbih_target">Hedef %1$d</string>
+    <string name="tasbih_reset">Sıfırla</string>
+    <string name="tasbih_reset_all">Tümünü sıfırla</string>
+    <string name="tasbih_target_reached">Hedefe ulaşıldı — Elhamdülillah!</string>
+    <string name="tasbih_all_counts">Bugünkü tüm zikirler</string>
+</resources>

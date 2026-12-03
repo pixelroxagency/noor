@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hadith_title">حدیث</string>
+    <string name="hadith_books_title">د حدیث کتابونه</string>
+    <string name="hadith_books_subtitle">له صحیحو ټولګو څخه یې ولولئ</string>
+    <string name="hadith_count">%1$d حدیثونه</string>
+    <string name="hadith_number">حدیث %1$d</string>
+    <string name="hadith_page_of">پاڼه %1$d له %2$d څخه</string>
+    <string name="hadith_english_fallback">انګلیسي ژباړه — د دې حدیث بنګالي ژباړه نشته</string>
+    <string name="hadith_download_page">آفلاین لوستلو لپاره ښکته کړئ</string>
+    <string name="hadith_downloaded">آفلاین لوستلو لپاره ښکته شو</string>
+    <string name="hadith_downloading">ښکته کېږي…</string>
+    <string name="hadith_offline_copy">ښکته شوې آفلاین کاپي ښودل کېږي</string>
+    <string name="hadith_previous">مخکینی</string>
+    <string name="hadith_next">راتلونکی</string>
+    <string name="hadith_loading">حدیثونه بارېږي…</string>
+    <string name="hadith_empty">په دې پاڼه کې هېڅ حدیث نشته.</string>
+</resources>

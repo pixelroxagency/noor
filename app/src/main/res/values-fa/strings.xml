@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">نور</string>
+    <string name="back">بازگشت</string>
+    <string name="retry">تلاش دوباره</string>
+    <string name="loading">در حال بارگذاری…</string>
+    <string name="cancel">لغو</string>
+    <string name="save">ذخیره</string>
+    <string name="delete">حذف</string>
+    <string name="download">دانلود</string>
+    <string name="downloaded">دانلود شد</string>
+    <string name="search">جستجو</string>
+    <string name="settings">تنظیمات</string>
+    <string name="nav_home">خانه</string>
+    <string name="nav_library">کتابخانه اسلامی</string>
+    <string name="nav_others">موارد دیگر</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="home_greeting">سلام علیکم</string>
+    <string name="home_next_prayer">نماز بعدی</string>
+    <string name="home_today">برنامه امروز</string>
+    <string name="home_forbidden_title">اوقات ممنوعه نماز</string>
+    <string name="home_forbidden_note">نماز در این اوقات ممنوع است (تقریبی). مرجع: صحیح مسلم 831، بخاری 581.</string>
+    <string name="home_dua_of_day">دعای روز</string>
+    <string name="home_read_with_meaning">با معنی بخوانید</string>
+    <string name="home_ramadan_banner">رمضان فرا رسید</string>
+    <string name="prayer_fajr">فجر</string>
+    <string name="prayer_sunrise">طلوع آفتاب</string>
+    <string name="prayer_dhuhr">ظهر</string>
+    <string name="prayer_asr">عصر</string>
+    <string name="prayer_maghrib">مغرب</string>
+    <string name="prayer_isha">عشا</string>
+    <string name="forbidden_sunrise">طلوع آفتاب</string>
+    <string name="forbidden_zenith">ظهر (زوال)</string>
+    <string name="forbidden_sunset">غروب آفتاب</string>
+    <string name="forbidden_active">اکنون وقت ممنوعه در جریان است</string>
+    <string name="notifications_title">اعلان‌ها</string>
+    <string name="notifications_empty">هنوز اعلانی نیست</string>
+    <string name="notifications_in_app_note">این یادآوری‌ها هنگام باز بودن برنامه در داخل آن نمایش داده می‌شوند. اعلان‌های فوری واقعی تلفن همراه با نسخه اندروید ارائه می‌شود.</string>
+    <string name="notifications_reminder_soon">یادآوری نماز نزدیک است</string>
+    <string name="widget_name">نور اوقات نماز</string>
+    <string name="error_network">بارگذاری نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="error_no_key">برای استفاده از دستیار، کلید Gemini API خود را در تنظیمات اضافه کنید.</string>
+</resources>

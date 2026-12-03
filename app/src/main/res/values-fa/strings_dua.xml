@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_title">دعا و اذکار</string>
+    <string name="dua_category_all">همه</string>
+    <string name="dua_category_morning">صبح</string>
+    <string name="dua_category_evening">عصر</string>
+    <string name="dua_category_quran">دعاهای قرآنی</string>
+    <string name="dua_category_daily">روزانه</string>
+    <string name="dua_category_favourites">برگزیده‌ها</string>
+    <string name="dua_repeat">%1$d بار تکرار کنید</string>
+    <string name="dua_source">منبع: %1$s</string>
+    <string name="dua_meaning">معنی</string>
+    <string name="dua_favourite">برگزیده</string>
+    <string name="dua_remove_favourite">حذف از برگزیده‌ها</string>
+    <string name="dua_no_favourites">هنوز دعای برگزیده‌ای نیست. روی قلب یک دعا بزنید تا اینجا ذخیره شود.</string>
+    <string name="dua_empty_category">در این دسته دعایی نیست.</string>
+</resources>

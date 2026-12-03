@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="names_title">अल्लाह के 99 नाम</string>
+    <string name="names_subtitle">अस्मा अल-हुस्ना</string>
+    <string name="names_search_hint">नाम या अर्थ से खोजें</string>
+    <string name="names_listen">उच्चारण सुनें</string>
+    <string name="names_number">%1$d</string>
+    <string name="names_loading">99 नाम लोड हो रहे हैं…</string>
+    <string name="names_empty">आपकी खोज से कोई नाम नहीं मिला।</string>
+    <string name="names_tts_note">उच्चारण आपके डिवाइस द्वारा अरबी में बोला जाता है (टेक्स्ट-टू-स्पीच), क्योंकि Names API कोई ऑडियो नहीं देता।</string>
+    <string name="names_tts_unavailable">इस डिवाइस पर अरबी आवाज़ उपलब्ध नहीं है, इसलिए उच्चारण ऑडियो नहीं चलाया जा सकता।</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasbih_title">Tasbihi</string>
+    <string name="tasbih_subtitle">Zikiri</string>
+    <string name="tasbih_today_total">Jimillar yau</string>
+    <string name="tasbih_tap_to_count">Danna don ƙirgawa</string>
+    <string name="tasbih_count">%1$d</string>
+    <string name="tasbih_target">Manufa %1$d</string>
+    <string name="tasbih_reset">Sake saitawa</string>
+    <string name="tasbih_reset_all">Sake saita duka</string>
+    <string name="tasbih_target_reached">An cim ma manufa — Alhamdulillah!</string>
+    <string name="tasbih_all_counts">Dukkan zikirin yau</string>
+</resources>

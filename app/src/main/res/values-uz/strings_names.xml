@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="names_title">Allohning 99 ismi</string>
+    <string name="names_subtitle">Asma al-Husna</string>
+    <string name="names_search_hint">Ism yoki ma\'no bo\'yicha qidiring</string>
+    <string name="names_listen">Talaffuzni tinglang</string>
+    <string name="names_number">%1$d</string>
+    <string name="names_loading">99 Ism yuklanmoqda…</string>
+    <string name="names_empty">Qidiruvingizga mos ism topilmadi.</string>
+    <string name="names_tts_note">Talaffuz qurilmangiz tomonidan arab tilida aytiladi (Matn-nutq), chunki Names API audio bermaydi.</string>
+    <string name="names_tts_unavailable">Ushbu qurilmada arabcha ovoz yo\'q, shuning uchun talaffuz audiosini ijro etib bo\'lmaydi.</string>
+</resources>

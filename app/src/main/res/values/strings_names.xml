@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="names_title">99 Names of Allah</string>
+    <string name="names_subtitle">Asma al-Husna</string>
+    <string name="names_search_hint">Search by name or meaning</string>
+    <string name="names_listen">Listen to the pronunciation</string>
+    <string name="names_number">%1$d</string>
+    <string name="names_loading">Loading the 99 Names…</string>
+    <string name="names_empty">No name matches your search.</string>
+    <string name="names_tts_note">Pronunciation is spoken by your device in Arabic (Text-to-Speech), because the Names API provides no audio.</string>
+    <string name="names_tts_unavailable">Arabic voice is not available on this device, so pronunciation audio cannot be played.</string>
+</resources>

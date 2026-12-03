@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_title">Duco iyo Adkaar</string>
+    <string name="dua_category_all">Dhammaan</string>
+    <string name="dua_category_morning">Subaxii</string>
+    <string name="dua_category_evening">Fiidkii</string>
+    <string name="dua_category_quran">Ducada Qur\'aanka</string>
+    <string name="dua_category_daily">Maalinle</string>
+    <string name="dua_category_favourites">Kuwa la jecel yahay</string>
+    <string name="dua_repeat">Ku celi %1$d×</string>
+    <string name="dua_source">Isha: %1$s</string>
+    <string name="dua_meaning">Macnaha</string>
+    <string name="dua_favourite">La jecel yahay</string>
+    <string name="dua_remove_favourite">Ka saar kuwa la jecel yahay</string>
+    <string name="dua_no_favourites">Wali ducooyin la jecel yahay ma jiraan. Taabo wadnaha ducada si aad halkan ugu kaydiso.</string>
+    <string name="dua_empty_category">Ducada kuma jirto qaybtan.</string>
+</resources>

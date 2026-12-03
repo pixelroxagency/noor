@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="names_title">أسماء الله الحسنى (99 اسمًا)</string>
+    <string name="names_subtitle">أسماء الله الحسنى</string>
+    <string name="names_search_hint">ابحث بالاسم أو المعنى</string>
+    <string name="names_listen">استمع إلى النطق</string>
+    <string name="names_number">%1$d</string>
+    <string name="names_loading">جارٍ تحميل الأسماء الـ99…</string>
+    <string name="names_empty">لا اسم يطابق بحثك.</string>
+    <string name="names_tts_note">يُنطق الاسم على جهازك بالعربية (تحويل النص إلى كلام)، لأن واجهة الأسماء لا توفر صوتًا.</string>
+    <string name="names_tts_unavailable">الصوت العربي غير متوفر على هذا الجهاز، لذا لا يمكن تشغيل صوت النطق.</string>
+</resources>

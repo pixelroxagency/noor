@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Noor</string>
+    <string name="back">Dib</string>
+    <string name="retry">Isku day mar kale</string>
+    <string name="loading">Waa la soo dejinayaa…</string>
+    <string name="cancel">Jooji</string>
+    <string name="save">Kaydi</string>
+    <string name="delete">Tirtir</string>
+    <string name="download">Soo dejiso</string>
+    <string name="downloaded">La soo dejiyay</string>
+    <string name="search">Raadi</string>
+    <string name="settings">Dejinta</string>
+    <string name="nav_home">Hoyga</string>
+    <string name="nav_library">Maktabadda Islaamka</string>
+    <string name="nav_others">Kuwo kale</string>
+    <string name="nav_settings">Dejinta</string>
+    <string name="home_greeting">Assalamu Alaikum</string>
+    <string name="home_next_prayer">Salaadda xigta</string>
+    <string name="home_today">Jadwalka maanta</string>
+    <string name="home_forbidden_title">Waqtiyada salaadda la mamnuucay</string>
+    <string name="home_forbidden_note">Salaadda waa la mamnuucay waqtiyadan (qiyaas ahaan). Tixraacyo: Sahih Muslim 831, Bukhari 581.</string>
+    <string name="home_dua_of_day">Ducada Maanta</string>
+    <string name="home_read_with_meaning">Akhri adoo wata macnaha</string>
+    <string name="home_ramadan_banner">Ramadaan ayaa yimid</string>
+    <string name="prayer_fajr">Subax</string>
+    <string name="prayer_sunrise">Qorrax soo bixid</string>
+    <string name="prayer_dhuhr">Duhur</string>
+    <string name="prayer_asr">Casir</string>
+    <string name="prayer_maghrib">Maqrib</string>
+    <string name="prayer_isha">Cishaha</string>
+    <string name="forbidden_sunrise">Qorrax soo bixid</string>
+    <string name="forbidden_zenith">Zenith (Zawal)</string>
+    <string name="forbidden_sunset">Qorrax dhicid</string>
+    <string name="forbidden_active">Waqtiga la mamnuucay ayaa socda hadda</string>
+    <string name="notifications_title">Ogeysiisyo</string>
+    <string name="notifications_empty">Wali ogeysiis ma jiro</string>
+    <string name="notifications_in_app_note">Xasuusintani waxay ka muuqdaan gudaha app-ka marka uu furan yahay. Ogeysiisyada push-ka ee dhabta ah waxay la imaanayaan nooca Android.</string>
+    <string name="notifications_reminder_soon">Xasuusinta salaaddu way dhowdahay</string>
+    <string name="widget_name">Noor Waqtiyada Salaadda</string>
+    <string name="error_network">Lama soo dejin karin. Hubi xidhiidhkaaga oo isku day mar kale.</string>
+    <string name="error_no_key">Ku dar furahaaga API ee Gemini ee Dejinta si aad u isticmaasho kaaliyaha.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_title">دعائیں اور اذکار</string>
+    <string name="dua_category_all">سب</string>
+    <string name="dua_category_morning">صبح</string>
+    <string name="dua_category_evening">شام</string>
+    <string name="dua_category_quran">قرآنی دعائیں</string>
+    <string name="dua_category_daily">روزانہ</string>
+    <string name="dua_category_favourites">پسندیدہ</string>
+    <string name="dua_repeat">%1$d مرتبہ دہرائیں</string>
+    <string name="dua_source">ماخذ: %1$s</string>
+    <string name="dua_meaning">معنی</string>
+    <string name="dua_favourite">پسندیدہ</string>
+    <string name="dua_remove_favourite">پسندیدہ سے ہٹائیں</string>
+    <string name="dua_no_favourites">ابھی کوئی پسندیدہ دعا نہیں۔ دعا پر دل دبا کر اسے یہاں محفوظ کریں۔</string>
+    <string name="dua_empty_category">اس زمرے میں کوئی دعا نہیں۔</string>
+</resources>

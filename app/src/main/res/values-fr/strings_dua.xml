@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_title">Dou\'as et Adhkar</string>
+    <string name="dua_category_all">Toutes</string>
+    <string name="dua_category_morning">Matin</string>
+    <string name="dua_category_evening">Soir</string>
+    <string name="dua_category_quran">Dou\'as coraniques</string>
+    <string name="dua_category_daily">Quotidiennes</string>
+    <string name="dua_category_favourites">Favoris</string>
+    <string name="dua_repeat">Répéter %1$d×</string>
+    <string name="dua_source">Source : %1$s</string>
+    <string name="dua_meaning">Sens</string>
+    <string name="dua_favourite">Favori</string>
+    <string name="dua_remove_favourite">Retirer des favoris</string>
+    <string name="dua_no_favourites">Aucune dou\'a favorite pour le moment. Touchez le cœur sur une dou\'a pour l\'enregistrer ici.</string>
+    <string name="dua_empty_category">Aucune dou\'a dans cette catégorie.</string>
+</resources>

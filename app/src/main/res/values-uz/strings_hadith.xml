@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hadith_title">Hadis</string>
+    <string name="hadith_books_title">Hadis kitoblari</string>
+    <string name="hadith_books_subtitle">Sahih to\'plamlardan o\'qing</string>
+    <string name="hadith_count">%1$d ta hadis</string>
+    <string name="hadith_number">Hadis %1$d</string>
+    <string name="hadith_page_of">%2$d sahifadan %1$d-sahifa</string>
+    <string name="hadith_english_fallback">Inglizcha tarjima — bu hadisning bengalcha tarjimasi yo\'q</string>
+    <string name="hadith_download_page">Oflayn uchun yuklab olish</string>
+    <string name="hadith_downloaded">Oflayn uchun yuklab olindi</string>
+    <string name="hadith_downloading">Yuklanmoqda…</string>
+    <string name="hadith_offline_copy">Yuklab olingan oflayn nusxa ko\'rsatilmoqda</string>
+    <string name="hadith_previous">Oldingi</string>
+    <string name="hadith_next">Keyingi</string>
+    <string name="hadith_loading">Hadislar yuklanmoqda…</string>
+    <string name="hadith_empty">Bu sahifada hadislar yo\'q.</string>
+</resources>

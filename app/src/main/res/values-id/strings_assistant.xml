@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">Asisten AI Islam</string>
+    <string name="assistant_welcome">Assalamu Alaikum! Ajukan pertanyaan Islam apa pun dalam bahasa Bangla — saya akan menjawab dengan referensi Al-Quran dan Hadis.</string>
+    <string name="assistant_hint">Ajukan pertanyaan dalam bahasa Bangla…</string>
+    <string name="assistant_send">Kirim</string>
+    <string name="assistant_thinking">Berpikir…</string>
+    <string name="assistant_disclaimer">Jawaban dibuat oleh AI dan mungkin mengandung kesalahan. Untuk fatwa dan hal penting, silakan berkonsultasi dengan ulama yang qualified.</string>
+    <string name="assistant_no_key">Tambahkan kunci API Gemini gratis Anda di Pengaturan untuk menggunakan asisten.</string>
+    <string name="assistant_no_key_button">Buka Pengaturan</string>
+    <string name="assistant_error">Tidak dapat memperoleh jawaban. Periksa koneksi dan kunci API Anda, lalu coba lagi.</string>
+    <string name="assistant_you">Anda</string>
+    <string name="assistant_ai">Asisten Noor</string>
+</resources>

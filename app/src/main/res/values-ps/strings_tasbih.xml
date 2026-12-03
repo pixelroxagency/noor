@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasbih_title">تسبیح</string>
+    <string name="tasbih_subtitle">ذکر</string>
+    <string name="tasbih_today_total">د نن ټول</string>
+    <string name="tasbih_tap_to_count">د شمېرلو لپاره ټک وکړئ</string>
+    <string name="tasbih_count">%1$d</string>
+    <string name="tasbih_target">موخه %1$d</string>
+    <string name="tasbih_reset">بیا تنظیمول</string>
+    <string name="tasbih_reset_all">ټول بیا تنظیم کړئ</string>
+    <string name="tasbih_target_reached">موخې ته ورسېدئ — الحمدلله!</string>
+    <string name="tasbih_all_counts">د نن ټول اذکار</string>
+</resources>

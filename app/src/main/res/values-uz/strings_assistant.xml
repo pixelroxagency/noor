@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">Islomiy sun\'iy intellekt yordamchisi</string>
+    <string name="assistant_welcome">Assalomu alaykum! Bengal tilida har qanday islomiy savol bering — Qur\'on va Hadis manbalariga tayanib javob beraman.</string>
+    <string name="assistant_hint">Bengal tilida savol bering…</string>
+    <string name="assistant_send">Yuborish</string>
+    <string name="assistant_thinking">O\'ylayapman…</string>
+    <string name="assistant_disclaimer">Javoblar sun\'iy intellekt tomonidan yaratiladi va xatolar bo\'lishi mumkin. Fatvo va muhim masalalar uchun malakali olimga murojaat qiling.</string>
+    <string name="assistant_no_key">Yordamchidan foydalanish uchun Sozlamalarda bepul Gemini API kalitingizni qo\'shing.</string>
+    <string name="assistant_no_key_button">Sozlamalarni ochish</string>
+    <string name="assistant_error">Javob olinmadi. Ulanishingizni va API kalitingizni tekshirib, qayta urining.</string>
+    <string name="assistant_you">Siz</string>
+    <string name="assistant_ai">Noor yordamchi</string>
+</resources>

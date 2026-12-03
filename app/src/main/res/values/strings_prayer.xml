@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Prayer / Home / Notifications / Tracker / Qaza / Widget strings (English).
+     Keys are prefixed prayer_ / home_ / notif_ / tracker_ / qaza_ / widget_.
+     Core keys (home_greeting, prayer_fajr, forbidden_*, notifications_title,
+     widget_name, ...) already live in res/values/strings.xml and are reused
+     from there — they are NOT duplicated here. -->
+<resources>
+    <!-- Home -->
+    <string name="home_city_button">Change city</string>
+    <string name="home_notifications_button">Notifications</string>
+    <string name="home_theme_button">Switch theme</string>
+    <string name="home_hijri_label">Hijri date</string>
+    <string name="home_countdown_label">until %1$s</string>
+    <string name="home_prayer_passed">All prayers done for today</string>
+    <string name="home_next_fajr_tomorrow">Fajr (tomorrow)</string>
+    <string name="home_reminder_banner">%1$s starts in %2$d minutes. Get ready for prayer.</string>
+    <string name="home_forbidden_active_warning">Prayer is forbidden right now — %1$s until %2$s (approximate).</string>
+    <string name="home_forbidden_window">%1$s – %2$s</string>
+    <string name="home_ramadan_open">View Ramadan mode</string>
+    <string name="home_tracker_open">Prayer tracker</string>
+    <string name="home_qaza_open">Qaza (missed prayers)</string>
+    <string name="home_widget_open">Home-screen widget</string>
+    <string name="home_prayed_today">Prayed today</string>
+    <string name="home_of_five">%1$d of 5</string>
+    <string name="home_dua_meaning_label">Meaning</string>
+    <string name="home_loading_times">Loading prayer times…</string>
+    <string name="home_gps_active">Using your GPS location</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_reminder">Prayer reminders</string>
+    <string name="notif_channel_reminder_desc">Reminders a few minutes before each prayer time.</string>
+    <string name="notif_channel_azan">Adhan</string>
+    <string name="notif_channel_azan_desc">Plays the adhan at prayer time.</string>
+    <string name="notif_channel_fajr">Fajr alarm</string>
+    <string name="notif_channel_fajr_desc">Smart alarm before Fajr, with a stop button.</string>
+    <string name="notif_reminder_text">%1$s is at %2$s</string>
+    <string name="notif_azan_text">It is time for %1$s prayer</string>
+    <string name="notif_stop_azan">Stop adhan</string>
+    <string name="notif_fajr_alarm_title">Time to wake up for Fajr</string>
+    <string name="notif_fajr_alarm_text">Fajr prayer is coming up. Tap Stop to silence the alarm.</string>
+    <string name="notif_next_prayer">Next prayer</string>
+    <string name="notif_countdown">Time remaining</string>
+    <string name="notif_adhan_title">Adhan reminder</string>
+    <string name="notif_adhan_on">Adhan will play at prayer time (voice %1$d). Reminder %2$d minutes before.</string>
+    <string name="notif_adhan_off">Adhan is off. Turn it on in Settings to hear the adhan at prayer time.</string>
+    <string name="notif_fajr_alarm">Fajr smart alarm: %1$d minutes before Fajr.</string>
+    <string name="notif_fajr_alarm_off">Fajr smart alarm is off.</string>
+    <string name="notif_forbidden_warning">Forbidden time is running now. Prayer is forbidden during this window (approximate).</string>
+    <string name="notif_exact_alarm_title">Exact alarms are off</string>
+    <string name="notif_exact_alarm_body">Noor delivers prayer reminders and the adhan with exact alarms. Exact-alarm permission is off, so reminders may arrive late or not at all.</string>
+    <string name="notif_exact_alarm_button">Enable exact alarms</string>
+    <string name="notif_exact_alarm_ok">Exact alarms are on — reminders will arrive on time.</string>
+    <string name="notif_push_permission_title">Notifications are off</string>
+    <string name="notif_push_permission_body">Allow notifications so prayer reminders can appear even when Noor is closed.</string>
+    <string name="notif_push_permission_button">Allow notifications</string>
+    <string name="notif_push_permission_ok">Notifications are allowed.</string>
+    <string name="notif_how_it_works">How notifications work</string>
+    <string name="notif_how_it_works_body">Reminders are delivered by exact alarms on this device, even when the app is closed. If exact-alarm permission is off, enable it above. After a phone restart, Noor re-schedules all alarms automatically.</string>
+    <string name="notif_dua_title">Dua of the Day</string>
+    <string name="notif_hijri_title">Hijri date</string>
+
+    <!-- Prayer tracker -->
+    <string name="tracker_title">Prayer Tracker</string>
+    <string name="tracker_streak">Day streak</string>
+    <string name="tracker_streak_days">%1$d days in a row</string>
+    <string name="tracker_streak_empty">Pray all 5 prayers in a day to start a streak.</string>
+    <string name="tracker_month_percent">This month</string>
+    <string name="tracker_month_percent_value">%1$d%% prayed</string>
+    <string name="tracker_last_7_days">Last 7 days</string>
+    <string name="tracker_legend_prayed">Prayed</string>
+    <string name="tracker_legend_missed">Missed</string>
+    <string name="tracker_legend_qada">Made up (qada)</string>
+    <string name="tracker_tap_hint">Tap a prayer to change it: missed → prayed → made up → missed.</string>
+    <string name="tracker_today">Today</string>
+    <string name="tracker_no_data">No prayers marked yet this month.</string>
+    <string name="tracker_qaza_link">See what you owe</string>
+
+    <!-- Qaza -->
+    <string name="qaza_title">Qaza — Missed Prayers</string>
+    <string name="qaza_total_owed">Total owed</string>
+    <string name="qaza_total_owed_value">%1$d prayers</string>
+    <string name="qaza_none_owed">Nothing owed. Alhamdulillah!</string>
+    <string name="qaza_made_up">Made up one</string>
+    <string name="qaza_owed_count">%1$d owed</string>
+    <string name="qaza_how_title">How this works</string>
+    <string name="qaza_how_body">When a day ends with a prayer still marked missed, it is added here automatically as a prayer you owe. Pray it as qaza, then tap “Made up one” to clear it. Marking a prayer “made up” in the tracker clears one owed prayer too.</string>
+    <string name="qaza_open_tracker">Open prayer tracker</string>
+
+    <!-- Widget -->
+    <string name="widget_title">Home-Screen Widget</string>
+    <string name="widget_preview_label">Live preview</string>
+    <string name="widget_add_button">Add widget to home screen</string>
+    <string name="widget_add_hint">If nothing appears, long-press an empty area on your home screen instead.</string>
+    <string name="widget_how_title">Add it manually</string>
+    <string name="widget_step_1">1. Long-press an empty area on your home screen.</string>
+    <string name="widget_step_2">2. Tap “Widgets”.</string>
+    <string name="widget_step_3">3. Find “Noor Prayer Times” and drag it onto your home screen.</string>
+    <string name="widget_step_4">4. Resize it if you want a bigger countdown.</string>
+    <string name="widget_shows">The widget shows the next prayer and its countdown, plus today’s Fajr and Maghrib times. It refreshes every day and after every prayer time.</string>
+    <string name="widget_next_prayer">Next prayer</string>
+    <string name="widget_fajr_label">Fajr</string>
+    <string name="widget_maghrib_label">Maghrib</string>
+    <string name="widget_loading">Loading widget preview…</string>
+</resources>

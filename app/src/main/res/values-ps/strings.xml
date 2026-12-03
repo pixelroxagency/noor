@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">نور</string>
+    <string name="back">بېرته</string>
+    <string name="retry">بیا هڅه وکړئ</string>
+    <string name="loading">بارېږي…</string>
+    <string name="cancel">لغوه کول</string>
+    <string name="save">خوندي کول</string>
+    <string name="delete">ړنګول</string>
+    <string name="download">ښکته کول</string>
+    <string name="downloaded">ښکته شو</string>
+    <string name="search">لټون</string>
+    <string name="settings">ترتیبات</string>
+    <string name="nav_home">کور</string>
+    <string name="nav_library">اسلامي کتابتون</string>
+    <string name="nav_others">نور</string>
+    <string name="nav_settings">ترتیبات</string>
+    <string name="home_greeting">السلام علیکم</string>
+    <string name="home_next_prayer">راتلونکی لمونځ</string>
+    <string name="home_today">د نن مهالوېش</string>
+    <string name="home_forbidden_title">د لمانځه منع شوي وختونه</string>
+    <string name="home_forbidden_note">په دې وختونو کې لمونځ کول منع دي (نږدې). سرچینه: صحیح مسلم 831، بخاري 581.</string>
+    <string name="home_dua_of_day">د نن ورځې دعا</string>
+    <string name="home_read_with_meaning">په معنی سره یې ولولئ</string>
+    <string name="home_ramadan_banner">روژه راغله</string>
+    <string name="prayer_fajr">فجر</string>
+    <string name="prayer_sunrise">لمر خاته</string>
+    <string name="prayer_dhuhr">ظهر</string>
+    <string name="prayer_asr">عصر</string>
+    <string name="prayer_maghrib">مغرب</string>
+    <string name="prayer_isha">عشاء</string>
+    <string name="forbidden_sunrise">لمر خاته</string>
+    <string name="forbidden_zenith">زوال</string>
+    <string name="forbidden_sunset">لمر پرېوته</string>
+    <string name="forbidden_active">اوس منع شوی وخت روان دی</string>
+    <string name="notifications_title">خبرتیاوې</string>
+    <string name="notifications_empty">تر اوسه هېڅ خبرتیا نشته</string>
+    <string name="notifications_in_app_note">دا یادونې د اپ خلاص وي نو د اپ دننه ښکاري. په تلیفون کې ریښتینې پش خبرتیاوې به د انډرایډ نسخې سره راشي.</string>
+    <string name="notifications_reminder_soon">د لمانځه یادونه نږدې ده</string>
+    <string name="widget_name">نور د لمانځه وختونه</string>
+    <string name="error_network">بار نه شو. خپل پیوستون وګورئ او بیا هڅه وکړئ.</string>
+    <string name="error_no_key">د مرستیال کارولو لپاره په ترتیباتو کې خپل Gemini API کیلي زیاته کړئ.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">المساعد الإسلامي بالذكاء الاصطناعي</string>
+    <string name="assistant_welcome">السلام عليكم! اسأل أي سؤال إسلامي بالبنغالية — سأجيب مع مراجع من القرآن والحديث.</string>
+    <string name="assistant_hint">اسأل سؤالًا بالبنغالية…</string>
+    <string name="assistant_send">إرسال</string>
+    <string name="assistant_thinking">جارٍ التفكير…</string>
+    <string name="assistant_disclaimer">الإجابات مولّدة بالذكاء الاصطناعي وقد تحتوي على أخطاء. للفتاوى والمسائل المهمة، استشر عالمًا مؤهلًا.</string>
+    <string name="assistant_no_key">أضف مفتاح Gemini API المجاني في الإعدادات لاستخدام المساعد.</string>
+    <string name="assistant_no_key_button">فتح الإعدادات</string>
+    <string name="assistant_error">تعذّر الحصول على إجابة. تحقق من اتصالك ومفتاح API، ثم حاول مجددًا.</string>
+    <string name="assistant_you">أنت</string>
+    <string name="assistant_ai">مساعد نور</string>
+</resources>

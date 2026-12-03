@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hadith_title">Hadis</string>
+    <string name="hadith_books_title">Kitab Hadis</string>
+    <string name="hadith_books_subtitle">Baca daripada himpunan yang sahih</string>
+    <string name="hadith_count">%1$d hadis</string>
+    <string name="hadith_number">Hadis %1$d</string>
+    <string name="hadith_page_of">Halaman %1$d daripada %2$d</string>
+    <string name="hadith_english_fallback">Terjemahan Inggeris — terjemahan Bengali tidak tersedia untuk hadis ini</string>
+    <string name="hadith_download_page">Muat turun untuk luar talian</string>
+    <string name="hadith_downloaded">Dimuat turun untuk luar talian</string>
+    <string name="hadith_downloading">Memuat turun…</string>
+    <string name="hadith_offline_copy">Menunjukkan salinan luar talian yang dimuat turun</string>
+    <string name="hadith_previous">Sebelumnya</string>
+    <string name="hadith_next">Seterusnya</string>
+    <string name="hadith_loading">Memuat hadis…</string>
+    <string name="hadith_empty">Tiada hadis pada halaman ini.</string>
+</resources>

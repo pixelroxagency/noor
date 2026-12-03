@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasbih_title">تسبیح</string>
+    <string name="tasbih_subtitle">ذکر</string>
+    <string name="tasbih_today_total">مجموع امروز</string>
+    <string name="tasbih_tap_to_count">برای شمارش بزنید</string>
+    <string name="tasbih_count">%1$d</string>
+    <string name="tasbih_target">هدف %1$d</string>
+    <string name="tasbih_reset">بازنشانی</string>
+    <string name="tasbih_reset_all">بازنشانی همه</string>
+    <string name="tasbih_target_reached">به هدف رسیدید — الحمدلله!</string>
+    <string name="tasbih_all_counts">همه اذکار امروز</string>
+</resources>

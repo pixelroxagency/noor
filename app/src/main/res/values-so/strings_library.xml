@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">Maktabadda Islaamka</string>
+    <string name="library_subtitle">Qur\'aan, Xadiis, Duco iyo Dikri</string>
+    <string name="library_quran">Qur\'aan</string>
+    <string name="library_quran_desc">Akhri dhammaan 114-ka suuradood oo Carabi ah adoo wata macnaha Bangla</string>
+    <string name="library_hadith">Xadiis</string>
+    <string name="library_hadith_desc">Sahih Bukhari, Muslim iyo kuwo kale</string>
+    <string name="library_dua">Duco iyo Adkaar</string>
+    <string name="library_dua_desc">Ducada subaxii, fiidkii iyo maalinlaha ah</string>
+    <string name="library_tasbih">Tasbiix (Dikri)</string>
+    <string name="library_tasbih_desc">Tiriyaha dikriga</string>
+    <string name="library_continue">Sii wad akhriska</string>
+    <string name="library_continue_desc">Suuradda %1$d, Aayadda %2$d</string>
+    <string name="library_continue_empty">Bilow akhrinta Qur\'aanka</string>
+    <string name="library_bookmarks">Calaamadaha</string>
+    <string name="library_bookmarks_desc">Aayadaha iyo qoraallada la kaydiyay</string>
+    <string name="library_khatm">Horumarka khatmiga</string>
+    <string name="library_khatm_progress">%1$d oo ka mid ah 114 suuradood ayaa la akhriyay</string>
+    <string name="library_khatm_complete">Khatmigu waa dhammaaday — Alhamdulillah!</string>
+    <string name="library_downloads">Soo dejin offline</string>
+    <string name="library_downloads_desc">Suurado iyo codad lagu kaydiyay qalabkan</string>
+</resources>

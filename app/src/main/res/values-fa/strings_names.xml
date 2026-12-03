@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="names_title">99 نام خدا</string>
+    <string name="names_subtitle">اسماء الحسنی</string>
+    <string name="names_search_hint">جستجو بر اساس نام یا معنی</string>
+    <string name="names_listen">به تلفظ گوش دهید</string>
+    <string name="names_number">%1$d</string>
+    <string name="names_loading">در حال بارگذاری 99 نام…</string>
+    <string name="names_empty">هیچ نامی با جستجوی شما مطابقت ندارد.</string>
+    <string name="names_tts_note">تلفظ با صدای عربی دستگاه شما خوانده می‌شود (تبدیل متن به گفتار)، زیرا API نام‌ها صدا ارائه نمی‌دهد.</string>
+    <string name="names_tts_unavailable">صدای عربی در این دستگاه در دسترس نیست، پس صدای تلفظ قابل پخش نیست.</string>
+</resources>

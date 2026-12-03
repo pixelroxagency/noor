@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">دستیار اسلامی هوش مصنوعی</string>
+    <string name="assistant_welcome">سلام علیکم! هر سؤال اسلامی را به زبان بنگالی بپرسید — با مراجع قرآن و حدیث پاسخ می‌دهم.</string>
+    <string name="assistant_hint">سؤال را به زبان بنگالی بپرسید…</string>
+    <string name="assistant_send">ارسال</string>
+    <string name="assistant_thinking">در حال فکر کردن…</string>
+    <string name="assistant_disclaimer">پاسخ‌ها با هوش مصنوعی ساخته می‌شوند و ممکن است اشتباه داشته باشند. برای فتوا و مسائل مهم، با یک عالم واجد شرایط مشورت کنید.</string>
+    <string name="assistant_no_key">برای استفاده از دستیار، کلید رایگان Gemini API خود را در تنظیمات اضافه کنید.</string>
+    <string name="assistant_no_key_button">باز کردن تنظیمات</string>
+    <string name="assistant_error">پاسخی دریافت نشد. اتصال و کلید API خود را بررسی کنید، سپس دوباره تلاش کنید.</string>
+    <string name="assistant_you">شما</string>
+    <string name="assistant_ai">دستیار نور</string>
+</resources>

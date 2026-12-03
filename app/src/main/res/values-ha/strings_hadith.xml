@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hadith_title">Hadisi</string>
+    <string name="hadith_books_title">Littattafan Hadisi</string>
+    <string name="hadith_books_subtitle">Karanta daga tarin sahihai</string>
+    <string name="hadith_count">Hadisai %1$d</string>
+    <string name="hadith_number">Hadisi %1$d</string>
+    <string name="hadith_page_of">Shafi %1$d cikin %2$d</string>
+    <string name="hadith_english_fallback">Fassarar Turanci — babu fassarar Bangla don wannan hadisin</string>
+    <string name="hadith_download_page">Sauke don karatu ba tare da intanet ba</string>
+    <string name="hadith_downloaded">An sauke don karatu ba tare da intanet ba</string>
+    <string name="hadith_downloading">Ana saukewa…</string>
+    <string name="hadith_offline_copy">Ana nuna kwafin da aka sauke don karatu ba tare da intanet ba</string>
+    <string name="hadith_previous">Na baya</string>
+    <string name="hadith_next">Na gaba</string>
+    <string name="hadith_loading">Ana lodawa hadisai…</string>
+    <string name="hadith_empty">Babu hadisai a wannan shafin.</string>
+</resources>

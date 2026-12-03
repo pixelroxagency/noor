@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="names_title">আল্লাহর ৯৯টি নাম</string>
+    <string name="names_subtitle">আসমাউল হুসনা</string>
+    <string name="names_search_hint">নাম বা অর্থ দিয়ে খুঁজুন</string>
+    <string name="names_listen">উচ্চারণ শুনুন</string>
+    <string name="names_number">%1$d</string>
+    <string name="names_loading">৯৯টি নাম লোড হচ্ছে…</string>
+    <string name="names_empty">আপনার খোঁজের সাথে কোনো নাম মেলেনি।</string>
+    <string name="names_tts_note">উচ্চারণ আপনার ডিভাইসে আরবিতে বলা হয় (টেক্সট-টু-স্পিচ), কারণ নামের API-তে অডিও নেই।</string>
+    <string name="names_tts_unavailable">এই ডিভাইসে আরবি কণ্ঠ নেই, তাই উচ্চারণের অডিও চালানো যাবে না।</string>
+</resources>

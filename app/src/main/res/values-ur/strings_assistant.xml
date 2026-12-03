@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">اسلامی AI معاون</string>
+    <string name="assistant_welcome">السلام علیکم! بنگالی میں کوئی بھی اسلامی سوال پوچھیں — میں قرآن و حدیث کے حوالوں کے ساتھ جواب دوں گا۔</string>
+    <string name="assistant_hint">بنگالی میں سوال پوچھیں…</string>
+    <string name="assistant_send">بھیجیں</string>
+    <string name="assistant_thinking">سوچ رہا ہوں…</string>
+    <string name="assistant_disclaimer">جوابات AI سے بنائے جاتے ہیں اور ان میں غلطیاں ہو سکتی ہیں۔ فتویٰ اور اہم معاملات کے لیے کسی مستند عالم سے رجوع کریں۔</string>
+    <string name="assistant_no_key">معاون استعمال کرنے کے لیے ترتیبات میں اپنی مفت Gemini API کلید شامل کریں۔</string>
+    <string name="assistant_no_key_button">ترتیبات کھولیں</string>
+    <string name="assistant_error">جواب نہیں ملا۔ اپنا کنکشن اور API کلید چیک کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="assistant_you">آپ</string>
+    <string name="assistant_ai">نور معاون</string>
+</resources>

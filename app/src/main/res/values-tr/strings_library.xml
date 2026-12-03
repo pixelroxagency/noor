@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">İslami Kütüphane</string>
+    <string name="library_subtitle">Kur\'an, Hadis, Dua ve Zikir</string>
+    <string name="library_quran">Kur\'an</string>
+    <string name="library_quran_desc">114 surenin tamamını Arapça, Bengalce anlamıyla okuyun</string>
+    <string name="library_hadith">Hadis</string>
+    <string name="library_hadith_desc">Sahih-i Buhari, Müslim ve daha fazlası</string>
+    <string name="library_dua">Dua ve Zikirler</string>
+    <string name="library_dua_desc">Sabah, akşam ve günlük dualar</string>
+    <string name="library_tasbih">Tesbih (Zikir)</string>
+    <string name="library_tasbih_desc">Zikir sayacı</string>
+    <string name="library_continue">Okumaya devam et</string>
+    <string name="library_continue_desc">Sure %1$d, Ayet %2$d</string>
+    <string name="library_continue_empty">Kur\'an okumaya başlayın</string>
+    <string name="library_bookmarks">Yer İmleri</string>
+    <string name="library_bookmarks_desc">Kaydedilen ayetler ve notlar</string>
+    <string name="library_khatm">Hatim ilerlemesi</string>
+    <string name="library_khatm_progress">114 sureden %1$d okundu</string>
+    <string name="library_khatm_complete">Hatim tamamlandı — Elhamdülillah!</string>
+    <string name="library_downloads">Çevrimdışı indirmeler</string>
+    <string name="library_downloads_desc">Bu cihazda kaydedilen sureler ve sesler</string>
+</resources>

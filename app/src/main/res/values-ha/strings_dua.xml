@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_title">Addu\'a da Azkar</string>
+    <string name="dua_category_all">Duka</string>
+    <string name="dua_category_morning">Safe</string>
+    <string name="dua_category_evening">Yamma</string>
+    <string name="dua_category_quran">Addu\'o\'in Alƙur\'ani</string>
+    <string name="dua_category_daily">Na yau da kullum</string>
+    <string name="dua_category_favourites">Abubuwan da aka fi so</string>
+    <string name="dua_repeat">Maimaita %1$d×</string>
+    <string name="dua_source">Madogara: %1$s</string>
+    <string name="dua_meaning">Ma\'ana</string>
+    <string name="dua_favourite">Abin da aka fi so</string>
+    <string name="dua_remove_favourite">Cire daga abubuwan da aka fi so</string>
+    <string name="dua_no_favourites">Babu addu\'o\'in da aka fi so tukuna. Danna zuciya a kan addu\'a don ajiye ta a nan.</string>
+    <string name="dua_empty_category">Babu addu\'a a cikin wannan rukuni.</string>
+</resources>

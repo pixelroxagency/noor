@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hadith_title">हदीस</string>
+    <string name="hadith_books_title">हदीस की किताबें</string>
+    <string name="hadith_books_subtitle">प्रामाणिक संग्रहों से पढ़ें</string>
+    <string name="hadith_count">%1$d हदीसें</string>
+    <string name="hadith_number">हदीस %1$d</string>
+    <string name="hadith_page_of">पृष्ठ %1$d / %2$d</string>
+    <string name="hadith_english_fallback">अंग्रेज़ी अनुवाद — इस हदीस का बंगाली अनुवाद उपलब्ध नहीं है</string>
+    <string name="hadith_download_page">ऑफ़लाइन के लिए डाउनलोड करें</string>
+    <string name="hadith_downloaded">ऑफ़लाइन के लिए डाउनलोड हो गया</string>
+    <string name="hadith_downloading">डाउनलोड हो रहा है…</string>
+    <string name="hadith_offline_copy">डाउनलोड की गई ऑफ़लाइन प्रति दिखाई जा रही है</string>
+    <string name="hadith_previous">पिछला</string>
+    <string name="hadith_next">अगला</string>
+    <string name="hadith_loading">हदीसें लोड हो रही हैं…</string>
+    <string name="hadith_empty">इस पृष्ठ पर कोई हदीस नहीं है।</string>
+</resources>

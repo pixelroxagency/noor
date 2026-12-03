@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="names_title">99-ka Magac ee Allaah</string>
+    <string name="names_subtitle">Asma al-Husna</string>
+    <string name="names_search_hint">Raadi adoo adeegsanaya magac ama macne</string>
+    <string name="names_listen">Dhagayso ku dhawaaqida</string>
+    <string name="names_number">%1$d</string>
+    <string name="names_loading">99-ka Magac waa la soo dejinayaa…</string>
+    <string name="names_empty">Magac ku habboon raadintaada ma jiro.</string>
+    <string name="names_tts_note">Ku dhawaaqida waxaa ku hadlaya qalabkaaga oo Carabi ah (Qoraal-ilaa-Hadal), maadaama Names API aysan bixin cod.</string>
+    <string name="names_tts_unavailable">Cod Carabi ah kuma jiro qalabkan, sidaa darteed codka ku dhawaaqida lama ciyaari karo.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">İslami Yapay Zekâ Asistanı</string>
+    <string name="assistant_welcome">Esselamu Aleykum! Bengalce her türlü İslami soruyu sorun — Kur\'an ve Hadis kaynaklarıyla cevap vereyim.</string>
+    <string name="assistant_hint">Bengalce bir soru sorun…</string>
+    <string name="assistant_send">Gönder</string>
+    <string name="assistant_thinking">Düşünüyor…</string>
+    <string name="assistant_disclaimer">Cevaplar yapay zekâ ile oluşturulur ve hatalar içerebilir. Fetva ve önemli konular için lütfen yetkili bir âlime danışın.</string>
+    <string name="assistant_no_key">Asistanı kullanmak için Ayarlar\'a ücretsiz Gemini API anahtarınızı ekleyin.</string>
+    <string name="assistant_no_key_button">Ayarları Aç</string>
+    <string name="assistant_error">Cevap alınamadı. Bağlantınızı ve API anahtarınızı kontrol edip tekrar deneyin.</string>
+    <string name="assistant_you">Siz</string>
+    <string name="assistant_ai">Noor Asistan</string>
+</resources>

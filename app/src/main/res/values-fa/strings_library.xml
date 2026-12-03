@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">کتابخانه اسلامی</string>
+    <string name="library_subtitle">قرآن، حدیث، دعا و ذکر</string>
+    <string name="library_quran">قرآن</string>
+    <string name="library_quran_desc">هر 114 سوره را به عربی با معنی بنگالی بخوانید</string>
+    <string name="library_hadith">حدیث</string>
+    <string name="library_hadith_desc">صحیح بخاری، مسلم و بیشتر</string>
+    <string name="library_dua">دعا و اذکار</string>
+    <string name="library_dua_desc">دعاهای صبح، عصر و روزانه</string>
+    <string name="library_tasbih">تسبیح (ذکر)</string>
+    <string name="library_tasbih_desc">شمارنده ذکر</string>
+    <string name="library_continue">ادامه خواندن</string>
+    <string name="library_continue_desc">سوره %1$d، آیه %2$d</string>
+    <string name="library_continue_empty">خواندن قرآن را شروع کنید</string>
+    <string name="library_bookmarks">نشانک‌ها</string>
+    <string name="library_bookmarks_desc">آیات و یادداشت‌های ذخیره‌شده</string>
+    <string name="library_khatm">پیشرفت ختم</string>
+    <string name="library_khatm_progress">%1$d از 114 سوره خوانده شده است</string>
+    <string name="library_khatm_complete">ختم کامل شد — الحمدلله!</string>
+    <string name="library_downloads">دانلودهای آفلاین</string>
+    <string name="library_downloads_desc">سوره‌ها و صدای ذخیره‌شده روی این دستگاه</string>
+</resources>

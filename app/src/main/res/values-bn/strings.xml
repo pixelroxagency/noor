@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Core strings in Bengali (default UI language of the web app). -->
+<resources>
+    <string name="app_name">নূর</string>
+    <string name="back">ফিরুন</string>
+    <string name="retry">আবার চেষ্টা করুন</string>
+    <string name="loading">লোড হচ্ছে…</string>
+    <string name="cancel">বাতিল</string>
+    <string name="save">সংরক্ষণ</string>
+    <string name="delete">মুছুন</string>
+    <string name="download">ডাউনলোড</string>
+    <string name="downloaded">ডাউনলোড হয়েছে</string>
+    <string name="search">খুঁজুন</string>
+    <string name="settings">সেটিংস</string>
+
+    <string name="nav_home">হোম</string>
+    <string name="nav_library">ইসলামিক লাইব্রেরি</string>
+    <string name="nav_others">অন্যান্য</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <string name="home_greeting">আসসালামু আলাইকুম</string>
+    <string name="home_next_prayer">পরের নামাজ</string>
+    <string name="home_today">আজকের সময়সূচি</string>
+    <string name="home_forbidden_title">নামাজের নিষিদ্ধ সময়</string>
+    <string name="home_forbidden_note">এই সময়গুলোতে নামাজ পড়া নিষিদ্ধ (আনুমানিক)। সূত্র: সহিহ মুসলিম ৮৩১, বুখারি ৫৮১।</string>
+    <string name="home_dua_of_day">আজকের দোয়া</string>
+    <string name="home_read_with_meaning">অর্থসহ পড়ুন</string>
+    <string name="home_ramadan_banner">রমজান এসেছে</string>
+
+    <string name="prayer_fajr">ফজর</string>
+    <string name="prayer_sunrise">সূর্যোদয়</string>
+    <string name="prayer_dhuhr">যোহর</string>
+    <string name="prayer_asr">আসর</string>
+    <string name="prayer_maghrib">মাগরিব</string>
+    <string name="prayer_isha">এশা</string>
+
+    <string name="forbidden_sunrise">সূর্যোদয়</string>
+    <string name="forbidden_zenith">মধ্যাহ্ন (জাওয়াল)</string>
+    <string name="forbidden_sunset">সূর্যাস্ত</string>
+    <string name="forbidden_active">এখন নিষিদ্ধ সময় চলছে</string>
+
+    <string name="notifications_title">নোটিফিকেশন</string>
+    <string name="notifications_empty">এখনো কোনো নোটিফিকেশন নেই</string>
+    <string name="notifications_in_app_note">এই রিমাইন্ডারগুলো অ্যাপ খোলা থাকলে অ্যাপের ভেতরে দেখা যায়। ফোনে সরাসরি পুশ নোটিফিকেশন আসবে অ্যান্ড্রয়েড সংস্করণে।</string>
+    <string name="notifications_reminder_soon">নামাজের রিমাইন্ডারের সময় ঘনিয়ে এসেছে</string>
+
+    <string name="widget_name">নূর নামাজের সময়</string>
+
+    <string name="error_network">লোড করা যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="error_no_key">সহকারী ব্যবহার করতে সেটিংসে আপনার Gemini API কী যোগ করুন।</string>
+</resources>

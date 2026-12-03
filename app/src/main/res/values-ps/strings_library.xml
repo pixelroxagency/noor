@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">اسلامي کتابتون</string>
+    <string name="library_subtitle">قرآن، حدیث، دعا او ذکر</string>
+    <string name="library_quran">قرآن</string>
+    <string name="library_quran_desc">ټول 114 سورتونه په عربي کې د بنګالي معنی سره ولولئ</string>
+    <string name="library_hadith">حدیث</string>
+    <string name="library_hadith_desc">صحیح بخاري، مسلم او نور</string>
+    <string name="library_dua">دعاګانې او اذکار</string>
+    <string name="library_dua_desc">د سهار، ماښام او ورځنۍ دعاګانې</string>
+    <string name="library_tasbih">تسبیح (ذکر)</string>
+    <string name="library_tasbih_desc">د ذکر شمېرونکی</string>
+    <string name="library_continue">لوستلو ته دوام ورکړئ</string>
+    <string name="library_continue_desc">سورت %1$d، آیت %2$d</string>
+    <string name="library_continue_empty">د قرآن لوستل پیل کړئ</string>
+    <string name="library_bookmarks">نښې</string>
+    <string name="library_bookmarks_desc">خوندي شوي آیتونه او یادښتونه</string>
+    <string name="library_khatm">د ختم پرمختګ</string>
+    <string name="library_khatm_progress">له 114 سورتونو څخه %1$d لوستل شوي</string>
+    <string name="library_khatm_complete">ختم بشپړ شو — الحمدلله!</string>
+    <string name="library_downloads">آفلاین ښکته کول</string>
+    <string name="library_downloads_desc">په دې وسیله کې خوندي شوي سورتونه او غږ</string>
+</resources>

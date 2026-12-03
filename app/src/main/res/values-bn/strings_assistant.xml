@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">ইসলামিক AI সহকারী</string>
+    <string name="assistant_welcome">আসসালামু আলাইকুম! বাংলায় যেকোনো ইসলামিক প্রশ্ন করুন — আমি কুরআন ও হাদিসের সূত্রসহ উত্তর দেব।</string>
+    <string name="assistant_hint">বাংলায় প্রশ্ন করুন…</string>
+    <string name="assistant_send">পাঠান</string>
+    <string name="assistant_thinking">ভাবছি…</string>
+    <string name="assistant_disclaimer">উত্তরগুলো AI তৈরি করে, ভুল থাকতে পারে। ফতোয়া ও গুরুত্বপূর্ণ বিষয়ে যোগ্য আলেমের পরামর্শ নিন।</string>
+    <string name="assistant_no_key">সহকারী ব্যবহার করতে সেটিংসে আপনার ফ্রি Gemini API কী যোগ করুন।</string>
+    <string name="assistant_no_key_button">সেটিংস খুলুন</string>
+    <string name="assistant_error">উত্তর পাওয়া যায়নি। সংযোগ ও API কী দেখে আবার চেষ্টা করুন।</string>
+    <string name="assistant_you">আপনি</string>
+    <string name="assistant_ai">নূর সহকারী</string>
+</resources>

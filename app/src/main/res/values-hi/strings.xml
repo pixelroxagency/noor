@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">नूर</string>
+    <string name="back">पीछे</string>
+    <string name="retry">पुनः प्रयास करें</string>
+    <string name="loading">लोड हो रहा है…</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="save">सहेजें</string>
+    <string name="delete">हटाएँ</string>
+    <string name="download">डाउनलोड</string>
+    <string name="downloaded">डाउनलोड हो गया</string>
+    <string name="search">खोजें</string>
+    <string name="settings">सेटिंग्स</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_library">इस्लामिक लाइब्रेरी</string>
+    <string name="nav_others">अन्य</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="home_greeting">अस्सलामु अलैकुम</string>
+    <string name="home_next_prayer">अगली नमाज़</string>
+    <string name="home_today">आज की समय-सारणी</string>
+    <string name="home_forbidden_title">नमाज़ के वर्जित समय</string>
+    <string name="home_forbidden_note">इन समयों में नमाज़ पढ़ना वर्जित है (अनुमानित)। स्रोत: सहीह मुस्लिम 831, बुखारी 581।</string>
+    <string name="home_dua_of_day">आज की दुआ</string>
+    <string name="home_read_with_meaning">अर्थ सहित पढ़ें</string>
+    <string name="home_ramadan_banner">रमज़ान आ गया है</string>
+    <string name="prayer_fajr">फ़ज्र</string>
+    <string name="prayer_sunrise">सूर्योदय</string>
+    <string name="prayer_dhuhr">ज़ुहर</string>
+    <string name="prayer_asr">अस्र</string>
+    <string name="prayer_maghrib">मग़रिब</string>
+    <string name="prayer_isha">इशा</string>
+    <string name="forbidden_sunrise">सूर्योदय</string>
+    <string name="forbidden_zenith">मध्याह्न (ज़वाल)</string>
+    <string name="forbidden_sunset">सूर्यास्त</string>
+    <string name="forbidden_active">अभी वर्जित समय चल रहा है</string>
+    <string name="notifications_title">सूचनाएँ</string>
+    <string name="notifications_empty">अभी कोई सूचना नहीं है</string>
+    <string name="notifications_in_app_note">ये अनुस्मारक ऐप खुला रहने पर ऐप के अंदर दिखते हैं। फ़ोन पर असली पुश नोटिफिकेशन Android संस्करण के साथ आएँगी।</string>
+    <string name="notifications_reminder_soon">नमाज़ का अनुस्मारक जल्द ही है</string>
+    <string name="widget_name">नूर नमाज़ का समय</string>
+    <string name="error_network">लोड नहीं हो सका। अपना कनेक्शन जाँचें और पुनः प्रयास करें।</string>
+    <string name="error_no_key">असिस्टेंट का उपयोग करने के लिए सेटिंग्स में अपनी Gemini API कुंजी जोड़ें।</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">इस्लामिक लाइब्रेरी</string>
+    <string name="library_subtitle">क़ुरआन, हदीस, दुआ और ज़िक्र</string>
+    <string name="library_quran">क़ुरआन</string>
+    <string name="library_quran_desc">अरबी में सभी 114 सूरहें बंगाली अर्थ सहित पढ़ें</string>
+    <string name="library_hadith">हदीस</string>
+    <string name="library_hadith_desc">सहीह बुखारी, मुस्लिम और अन्य</string>
+    <string name="library_dua">दुआ और अज़्कार</string>
+    <string name="library_dua_desc">सुबह, शाम और दैनिक दुआएँ</string>
+    <string name="library_tasbih">तस्बीह (ज़िक्र)</string>
+    <string name="library_tasbih_desc">ज़िक्र काउंटर</string>
+    <string name="library_continue">पढ़ना जारी रखें</string>
+    <string name="library_continue_desc">सूरह %1$d, आयत %2$d</string>
+    <string name="library_continue_empty">क़ुरआन पढ़ना शुरू करें</string>
+    <string name="library_bookmarks">बुकमार्क</string>
+    <string name="library_bookmarks_desc">सहेजी गई आयतें और नोट</string>
+    <string name="library_khatm">ख़त्म प्रगति</string>
+    <string name="library_khatm_progress">114 में से %1$d सूरहें पढ़ी गईं</string>
+    <string name="library_khatm_complete">ख़त्म पूरा हुआ — अल्हम्दुलिल्लाह!</string>
+    <string name="library_downloads">ऑफ़लाइन डाउनलोड</string>
+    <string name="library_downloads_desc">इस डिवाइस पर सहेजी गई सूरहें और ऑडियो</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_title">Duo va Azkorlar</string>
+    <string name="dua_category_all">Barchasi</string>
+    <string name="dua_category_morning">Ertalab</string>
+    <string name="dua_category_evening">Kechqurun</string>
+    <string name="dua_category_quran">Qur\'oniy duolar</string>
+    <string name="dua_category_daily">Kundalik</string>
+    <string name="dua_category_favourites">Sevimlilar</string>
+    <string name="dua_repeat">%1$d× takrorlang</string>
+    <string name="dua_source">Manba: %1$s</string>
+    <string name="dua_meaning">Ma\'nosi</string>
+    <string name="dua_favourite">Sevimli</string>
+    <string name="dua_remove_favourite">Sevimlilardan olib tashlash</string>
+    <string name="dua_no_favourites">Hozircha sevimli duolar yo\'q. Bu yerga saqlash uchun duodagi yurakchani bosing.</string>
+    <string name="dua_empty_category">Bu toifada duo yo\'q.</string>
+</resources>

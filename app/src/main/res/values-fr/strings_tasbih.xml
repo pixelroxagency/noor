@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasbih_title">Tasbih</string>
+    <string name="tasbih_subtitle">Dhikr</string>
+    <string name="tasbih_today_total">Total du jour</string>
+    <string name="tasbih_tap_to_count">Touchez pour compter</string>
+    <string name="tasbih_count">%1$d</string>
+    <string name="tasbih_target">Objectif %1$d</string>
+    <string name="tasbih_reset">Réinitialiser</string>
+    <string name="tasbih_reset_all">Tout réinitialiser</string>
+    <string name="tasbih_target_reached">Objectif atteint — Alhamdulillah !</string>
+    <string name="tasbih_all_counts">Tous les dhikrs du jour</string>
+</resources>

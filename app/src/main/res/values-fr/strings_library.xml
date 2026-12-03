@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">Bibliothèque islamique</string>
+    <string name="library_subtitle">Coran, Hadith, Dou\'a et Dhikr</string>
+    <string name="library_quran">Coran</string>
+    <string name="library_quran_desc">Lisez les 114 sourates en arabe avec le sens en bengali</string>
+    <string name="library_hadith">Hadith</string>
+    <string name="library_hadith_desc">Sahih Bukhari, Muslim et plus</string>
+    <string name="library_dua">Dou\'as et Adhkar</string>
+    <string name="library_dua_desc">Dou\'as du matin, du soir et quotidiennes</string>
+    <string name="library_tasbih">Tasbih (Dhikr)</string>
+    <string name="library_tasbih_desc">Compteur de dhikr</string>
+    <string name="library_continue">Continuer la lecture</string>
+    <string name="library_continue_desc">Sourate %1$d, verset %2$d</string>
+    <string name="library_continue_empty">Commencer à lire le Coran</string>
+    <string name="library_bookmarks">Signets</string>
+    <string name="library_bookmarks_desc">Versets et notes enregistrés</string>
+    <string name="library_khatm">Progression du khatm</string>
+    <string name="library_khatm_progress">%1$d sourates sur 114 lues</string>
+    <string name="library_khatm_complete">Khatm terminé — Alhamdulillah !</string>
+    <string name="library_downloads">Téléchargements hors ligne</string>
+    <string name="library_downloads_desc">Sourates et audio enregistrés sur cet appareil</string>
+</resources>

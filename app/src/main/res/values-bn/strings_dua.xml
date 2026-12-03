@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_title">দোয়া ও আজকার</string>
+    <string name="dua_category_all">সব</string>
+    <string name="dua_category_morning">সকাল</string>
+    <string name="dua_category_evening">সন্ধ্যা</string>
+    <string name="dua_category_quran">কুরআনের দোয়া</string>
+    <string name="dua_category_daily">দৈনন্দিন</string>
+    <string name="dua_category_favourites">প্রিয়</string>
+    <string name="dua_repeat">%1$d বার পড়ুন</string>
+    <string name="dua_source">সূত্র: %1$s</string>
+    <string name="dua_meaning">অর্থ</string>
+    <string name="dua_favourite">প্রিয়</string>
+    <string name="dua_remove_favourite">প্রিয় থেকে সরান</string>
+    <string name="dua_no_favourites">এখনো কোনো প্রিয় দোয়া নেই। দোয়ায় হার্ট চাপ দিয়ে এখানে সংরক্ষণ করুন।</string>
+    <string name="dua_empty_category">এই বিভাগে কোনো দোয়া নেই।</string>
+</resources>

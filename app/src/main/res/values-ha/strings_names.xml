@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="names_title">Sunayen Allah 99</string>
+    <string name="names_subtitle">Asma al-Husna</string>
+    <string name="names_search_hint">Bincika ta suna ko ma\'ana</string>
+    <string name="names_listen">Saurari yadda ake furtawa</string>
+    <string name="names_number">%1$d</string>
+    <string name="names_loading">Ana lodawa Sunaye 99…</string>
+    <string name="names_empty">Babu suna da ya dace da bincikenka.</string>
+    <string name="names_tts_note">Ana furta sunayen ne ta wayarka a Larabci (Rubutu-zuwa-Magana), domin Names API ba ta bayar da sauti ba.</string>
+    <string name="names_tts_unavailable">Babu murya ta Larabci a wannan wayar, don haka ba za a iya kunna sautin furtawa ba.</string>
+</resources>

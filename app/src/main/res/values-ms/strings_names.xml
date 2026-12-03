@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="names_title">99 Nama Allah</string>
+    <string name="names_subtitle">Asma al-Husna</string>
+    <string name="names_search_hint">Cari mengikut nama atau maksud</string>
+    <string name="names_listen">Dengar sebutan</string>
+    <string name="names_number">%1$d</string>
+    <string name="names_loading">Memuat 99 Nama…</string>
+    <string name="names_empty">Tiada nama sepadan dengan carian anda.</string>
+    <string name="names_tts_note">Sebutan dituturkan oleh peranti anda dalam bahasa Arab (Teks-ke-Pertuturan), kerana Names API tidak menyediakan audio.</string>
+    <string name="names_tts_unavailable">Suara Arab tidak tersedia pada peranti ini, jadi audio sebutan tidak dapat dimainkan.</string>
+</resources>

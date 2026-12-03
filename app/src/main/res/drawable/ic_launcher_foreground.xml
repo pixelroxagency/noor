@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher foreground: a gold crescent on the deep-green Noor background.
+     (The background colour lives in the adaptive-icon XML.) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#C9A227"
+        android:pathData="M54,20a34,34 0 1,0 0,68a28,28 0 1,1 0,-68z" />
+    <path
+        android:fillColor="#C9A227"
+        android:pathData="M70,38l2.2,5.2 5.6,0.6 -4.1,3.9 1.1,5.6 -5,-2.9 -5,2.9 1.1,-5.6 -4.1,-3.9 5.6,-0.6z" />
+</vector>

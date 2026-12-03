@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasbih_title">Tasbeh</string>
+    <string name="tasbih_subtitle">Zikr</string>
+    <string name="tasbih_today_total">Bugungi jami</string>
+    <string name="tasbih_tap_to_count">Hisoblash uchun bosing</string>
+    <string name="tasbih_count">%1$d</string>
+    <string name="tasbih_target">Maqsad %1$d</string>
+    <string name="tasbih_reset">Tiklash</string>
+    <string name="tasbih_reset_all">Barchasini tiklash</string>
+    <string name="tasbih_target_reached">Maqsadga erishildi — Alhamdulillah!</string>
+    <string name="tasbih_all_counts">Bugungi barcha zikrlar</string>
+</resources>

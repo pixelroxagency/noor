@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_title">الأدعية والأذكار</string>
+    <string name="dua_category_all">الكل</string>
+    <string name="dua_category_morning">الصباح</string>
+    <string name="dua_category_evening">المساء</string>
+    <string name="dua_category_quran">أدعية قرآنية</string>
+    <string name="dua_category_daily">يومية</string>
+    <string name="dua_category_favourites">المفضلة</string>
+    <string name="dua_repeat">كرر %1$d مرات</string>
+    <string name="dua_source">المصدر: %1$s</string>
+    <string name="dua_meaning">المعنى</string>
+    <string name="dua_favourite">مفضلة</string>
+    <string name="dua_remove_favourite">إزالة من المفضلة</string>
+    <string name="dua_no_favourites">لا أدعية مفضلة بعد. اضغط القلب على دعاء لحفظه هنا.</string>
+    <string name="dua_empty_category">لا أدعية في هذه الفئة.</string>
+</resources>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quran feature strings (English default). All keys prefixed quran_. -->
+<resources>
+    <string name="quran_title">Quran</string>
+    <string name="quran_search_hint">Search surah by name or number…</string>
+    <string name="quran_continue_reading">Continue reading</string>
+    <string name="quran_continue_empty">Start reading the Quran — your place will be saved here.</string>
+    <string name="quran_ayah_count">%1$d ayahs</string>
+    <string name="quran_ayah_number">Ayah %1$d</string>
+    <string name="quran_meccan">Meccan</string>
+    <string name="quran_medinan">Medinan</string>
+    <string name="quran_hifz">Hifz mode</string>
+    <string name="quran_bookmarks">Bookmarks</string>
+    <string name="quran_khatm">Khatm tracker</string>
+    <string name="quran_downloads">Offline downloads</string>
+    <string name="quran_no_results">No surah matches your search.</string>
+    <string name="quran_bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</string>
+    <string name="quran_play_surah">Play surah</string>
+    <string name="quran_stop">Stop</string>
+    <string name="quran_pause">Pause</string>
+    <string name="quran_resume">Resume</string>
+    <string name="quran_play_ayah">Play this ayah</string>
+    <string name="quran_playing">Playing</string>
+    <string name="quran_word_by_word">Word by word</string>
+    <string name="quran_tafsir">Tafsir</string>
+    <string name="quran_tafsir_loading">Loading tafsir…</string>
+    <string name="quran_tafsir_unavailable">Tafsir is not available for this ayah right now.</string>
+    <string name="quran_tafsir_source_bengali">Tafsir: Fathul Majid (Bengali)</string>
+    <string name="quran_tafsir_source_english">Tafsir: Ibn Kathir, abridged (English — Bengali not available)</string>
+    <string name="quran_bookmark_add">Bookmark this ayah</string>
+    <string name="quran_bookmark_remove">Remove bookmark</string>
+    <string name="quran_note">Note</string>
+    <string name="quran_note_hint">Write your own note on this ayah…</string>
+    <string name="quran_note_saved">Note saved</string>
+    <string name="quran_download_text">Download for offline</string>
+    <string name="quran_download_audio">Download audio</string>
+    <string name="quran_downloading">Downloading… %1$d of %2$d</string>
+    <string name="quran_downloaded_text">Text downloaded for offline reading</string>
+    <string name="quran_downloaded_audio">Audio downloaded for offline listening</string>
+    <string name="quran_download_failed">Download failed. Check your connection and try again.</string>
+    <string name="quran_offline_badge">Offline copy</string>
+    <string name="quran_error_load">Could not load. Check your connection and retry.</string>
+    <string name="quran_surah_of">Surah %1$d of 114</string>
+
+    <!-- Hifz -->
+    <string name="quran_hifz_title">Hifz mode</string>
+    <string name="quran_hifz_pick_surah">Choose a surah to memorise</string>
+    <string name="quran_hifz_surah_number">Surah number (1–114)</string>
+    <string name="quran_hifz_load">Load surah</string>
+    <string name="quran_hifz_range_from">From ayah</string>
+    <string name="quran_hifz_range_to">To ayah</string>
+    <string name="quran_hifz_reveal">Tap to reveal the meaning</string>
+    <string name="quran_hifz_hide_translation">Hide meaning</string>
+    <string name="quran_hifz_show_translation">Show meaning</string>
+    <string name="quran_hifz_next">Next ayah</string>
+    <string name="quran_hifz_prev">Previous ayah</string>
+    <string name="quran_hifz_mark_memorised">Mark as memorised</string>
+    <string name="quran_hifz_memorised">Memorised</string>
+    <string name="quran_hifz_not_memorised">Not memorised yet</string>
+    <string name="quran_hifz_quiz">Next-ayah quiz</string>
+    <string name="quran_hifz_quiz_question">Which ayah comes next?</string>
+    <string name="quran_hifz_quiz_correct">Correct! Masha Allah.</string>
+    <string name="quran_hifz_quiz_wrong">Not quite — the correct next ayah is highlighted.</string>
+    <string name="quran_hifz_quiz_score">Score: %1$d correct out of %2$d</string>
+    <string name="quran_hifz_new_question">New question</string>
+    <string name="quran_hifz_speed">Audio speed</string>
+    <string name="quran_hifz_repeat">Repeat</string>
+    <string name="quran_hifz_repeat_times">%1$dx</string>
+    <string name="quran_hifz_play">Listen</string>
+    <string name="quran_hifz_progress">Memorised in this surah</string>
+    <string name="quran_hifz_progress_text">%1$d of %2$d ayahs memorised</string>
+    <string name="quran_hifz_pick_first">Pick a surah above to start memorising.</string>
+
+    <!-- Bookmarks -->
+    <string name="quran_bookmarks_title">Bookmarks &amp; notes</string>
+    <string name="quran_bookmarks_empty">No bookmarks yet. Tap the bookmark icon on any ayah to save it here.</string>
+    <string name="quran_notes_title">Your ayah notes</string>
+    <string name="quran_notes_empty">No notes yet. Tap the note icon on any ayah to write one.</string>
+    <string name="quran_open_surah">Open surah</string>
+
+    <!-- Khatm -->
+    <string name="quran_khatm_title">Khatm tracker</string>
+    <string name="quran_khatm_progress">%1$d of 114 surahs read</string>
+    <string name="quran_khatm_complete">Khatm complete! Masha Allah — start a new khatm below.</string>
+    <string name="quran_khatm_reset">Start a new khatm</string>
+    <string name="quran_khatm_reset_title">Start a new khatm?</string>
+    <string name="quran_khatm_reset_confirm">This clears all 114 surah ticks so you can start again from the beginning.</string>
+    <string name="quran_khatm_read">Read</string>
+    <string name="quran_khatm_unread">Not read yet</string>
+
+    <!-- Downloads -->
+    <string name="quran_downloads_title">Offline downloads</string>
+    <string name="quran_downloads_empty">Nothing downloaded yet.</string>
+    <string name="quran_downloads_note">Downloads are optional. Nothing is downloaded automatically — tap download on a surah only when you want to read or listen offline. Downloaded text and audio live on your phone and also play without internet.</string>
+    <string name="quran_downloads_open">Open</string>
+    <string name="quran_downloads_kind_surah">Surah text</string>
+    <string name="quran_downloads_kind_audio">Surah audio</string>
+    <string name="quran_downloads_kind_hadith">Hadith</string>
+    <string name="quran_downloads_copy">Save a copy to Downloads folder</string>
+    <string name="quran_downloads_copied">Copied %1$d audio files to your Downloads folder.</string>
+    <string name="quran_downloads_delete">Delete download</string>
+</resources>

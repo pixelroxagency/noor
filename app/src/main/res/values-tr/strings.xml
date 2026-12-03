@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Noor</string>
+    <string name="back">Geri</string>
+    <string name="retry">Tekrar dene</string>
+    <string name="loading">Yükleniyor…</string>
+    <string name="cancel">İptal</string>
+    <string name="save">Kaydet</string>
+    <string name="delete">Sil</string>
+    <string name="download">İndir</string>
+    <string name="downloaded">İndirildi</string>
+    <string name="search">Ara</string>
+    <string name="settings">Ayarlar</string>
+    <string name="nav_home">Ana Sayfa</string>
+    <string name="nav_library">İslami Kütüphane</string>
+    <string name="nav_others">Diğer</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="home_greeting">Esselamu Aleykum</string>
+    <string name="home_next_prayer">Sonraki namaz</string>
+    <string name="home_today">Bugünün programı</string>
+    <string name="home_forbidden_title">Namazın mekruh olduğu vakitler</string>
+    <string name="home_forbidden_note">Bu vakitlerde namaz kılmak mekruhtur (yaklaşık). Kaynak: Sahih-i Müslim 831, Buhari 581.</string>
+    <string name="home_dua_of_day">Günün Duası</string>
+    <string name="home_read_with_meaning">Anlamıyla okuyun</string>
+    <string name="home_ramadan_banner">Ramazan geldi</string>
+    <string name="prayer_fajr">Sabah</string>
+    <string name="prayer_sunrise">Güneşin doğuşu</string>
+    <string name="prayer_dhuhr">Öğle</string>
+    <string name="prayer_asr">İkindi</string>
+    <string name="prayer_maghrib">Akşam</string>
+    <string name="prayer_isha">Yatsı</string>
+    <string name="forbidden_sunrise">Güneşin doğuşu</string>
+    <string name="forbidden_zenith">Zeval (öğle)</string>
+    <string name="forbidden_sunset">Güneşin batışı</string>
+    <string name="forbidden_active">Şu anda kerahat vakti sürüyor</string>
+    <string name="notifications_title">Bildirimler</string>
+    <string name="notifications_empty">Henüz bildirim yok</string>
+    <string name="notifications_in_app_note">Bu hatırlatmalar uygulama açıkken uygulama içinde görünür. Gerçek telefon bildirimleri Android sürümüyle gelir.</string>
+    <string name="notifications_reminder_soon">Namaz hatırlatması yakında</string>
+    <string name="widget_name">Noor Namaz Vakitleri</string>
+    <string name="error_network">Yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="error_no_key">Asistanı kullanmak için Ayarlar\'a Gemini API anahtarınızı ekleyin.</string>
+</resources>

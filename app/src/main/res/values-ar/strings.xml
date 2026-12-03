@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">نور</string>
+    <string name="back">رجوع</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="delete">حذف</string>
+    <string name="download">تنزيل</string>
+    <string name="downloaded">تم التنزيل</string>
+    <string name="search">بحث</string>
+    <string name="settings">الإعدادات</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_library">المكتبة الإسلامية</string>
+    <string name="nav_others">أخرى</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="home_greeting">السلام عليكم</string>
+    <string name="home_next_prayer">الصلاة القادمة</string>
+    <string name="home_today">جدول اليوم</string>
+    <string name="home_forbidden_title">أوقات النهي عن الصلاة</string>
+    <string name="home_forbidden_note">الصلاة منهي عنها في هذه الأوقات (تقريبي). المرجع: صحيح مسلم 831، البخاري 581.</string>
+    <string name="home_dua_of_day">دعاء اليوم</string>
+    <string name="home_read_with_meaning">اقرأ مع المعنى</string>
+    <string name="home_ramadan_banner">رمضان هنا</string>
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+    <string name="forbidden_sunrise">الشروق</string>
+    <string name="forbidden_zenith">الزوال</string>
+    <string name="forbidden_sunset">الغروب</string>
+    <string name="forbidden_active">وقت النهي جارٍ الآن</string>
+    <string name="notifications_title">الإشعارات</string>
+    <string name="notifications_empty">لا إشعارات بعد</string>
+    <string name="notifications_in_app_note">تظهر هذه التذكيرات داخل التطبيق أثناء فتحه. الإشعارات الفورية الحقيقية على الهاتف تأتي مع نسخة أندرويد.</string>
+    <string name="notifications_reminder_soon">تذكير الصلاة اقترب موعده</string>
+    <string name="widget_name">نور أوقات الصلاة</string>
+    <string name="error_network">تعذّر التحميل. تحقق من اتصالك وحاول مجددًا.</string>
+    <string name="error_no_key">أضف مفتاح Gemini API في الإعدادات لاستخدام المساعد.</string>
+</resources>

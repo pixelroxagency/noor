@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Noor</string>
+    <string name="back">Baya</string>
+    <string name="retry">Sake gwadawa</string>
+    <string name="loading">Ana lodawa…</string>
+    <string name="cancel">Soke</string>
+    <string name="save">Ajiye</string>
+    <string name="delete">Share</string>
+    <string name="download">Sauke</string>
+    <string name="downloaded">An sauke</string>
+    <string name="search">Bincika</string>
+    <string name="settings">Saituna</string>
+    <string name="nav_home">Gida</string>
+    <string name="nav_library">Laburare na Musulunci</string>
+    <string name="nav_others">Sauran</string>
+    <string name="nav_settings">Saituna</string>
+    <string name="home_greeting">Assalamu Alaikum</string>
+    <string name="home_next_prayer">Sallah ta gaba</string>
+    <string name="home_today">Jadawalin yau</string>
+    <string name="home_forbidden_title">Lokutan da aka hana sallah</string>
+    <string name="home_forbidden_note">An hana sallah a waɗannan lokutan (kimanin). Nassoshi: Sahih Muslim 831, Bukhari 581.</string>
+    <string name="home_dua_of_day">Addu\'ar Yau</string>
+    <string name="home_read_with_meaning">Karanta da ma\'ana</string>
+    <string name="home_ramadan_banner">Ramadan ya zo</string>
+    <string name="prayer_fajr">Asuba</string>
+    <string name="prayer_sunrise">Fitowar rana</string>
+    <string name="prayer_dhuhr">Azana</string>
+    <string name="prayer_asr">La\'asar</string>
+    <string name="prayer_maghrib">Magriba</string>
+    <string name="prayer_isha">Isha\'i</string>
+    <string name="forbidden_sunrise">Fitowar rana</string>
+    <string name="forbidden_zenith">Tsakiyar rana (Zawal)</string>
+    <string name="forbidden_sunset">Faɗuwar rana</string>
+    <string name="forbidden_active">Lokacin da aka hana yana gudana a yanzu</string>
+    <string name="notifications_title">Sanarwa</string>
+    <string name="notifications_empty">Babu sanarwa tukuna</string>
+    <string name="notifications_in_app_note">Waɗannan tunatarwa suna bayyana a cikin app yayin da yake buɗe. Sanarwar turawa ta gaske za ta zo da sigar Android.</string>
+    <string name="notifications_reminder_soon">Tunatarwar sallah na gabatowa</string>
+    <string name="widget_name">Noor Lokutan Sallah</string>
+    <string name="error_network">Ba a iya lodawa ba. Duba haɗinka kuma a sake gwadawa.</string>
+    <string name="error_no_key">Ƙara maɓallin API na Gemini a cikin Saituna don amfani da mataimaki.</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">Islamic Library</string>
+    <string name="library_subtitle">Quran, Hadith, Dua and Zikir</string>
+
+    <string name="library_quran">Quran</string>
+    <string name="library_quran_desc">Read all 114 surahs in Arabic with Bengali meaning</string>
+    <string name="library_hadith">Hadith</string>
+    <string name="library_hadith_desc">Sahih Bukhari, Muslim and more</string>
+    <string name="library_dua">Dua &amp; Adhkar</string>
+    <string name="library_dua_desc">Morning, evening and daily duas</string>
+    <string name="library_tasbih">Tasbih (Zikir)</string>
+    <string name="library_tasbih_desc">Dhikr counter</string>
+
+    <string name="library_continue">Continue reading</string>
+    <string name="library_continue_desc">Surah %1$d, Ayah %2$d</string>
+    <string name="library_continue_empty">Start reading the Quran</string>
+    <string name="library_bookmarks">Bookmarks</string>
+    <string name="library_bookmarks_desc">Saved ayahs and notes</string>
+    <string name="library_khatm">Khatm progress</string>
+    <string name="library_khatm_progress">%1$d of 114 surahs read</string>
+    <string name="library_khatm_complete">Khatm complete — Alhamdulillah!</string>
+    <string name="library_downloads">Offline downloads</string>
+    <string name="library_downloads_desc">Surahs and audio saved on this device</string>
+</resources>

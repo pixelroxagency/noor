@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Noor</string>
+    <string name="back">Orqaga</string>
+    <string name="retry">Qayta urinish</string>
+    <string name="loading">Yuklanmoqda…</string>
+    <string name="cancel">Bekor qilish</string>
+    <string name="save">Saqlash</string>
+    <string name="delete">O\'chirish</string>
+    <string name="download">Yuklab olish</string>
+    <string name="downloaded">Yuklab olindi</string>
+    <string name="search">Qidirish</string>
+    <string name="settings">Sozlamalar</string>
+    <string name="nav_home">Bosh sahifa</string>
+    <string name="nav_library">Islom kutubxonasi</string>
+    <string name="nav_others">Boshqalar</string>
+    <string name="nav_settings">Sozlamalar</string>
+    <string name="home_greeting">Assalomu alaykum</string>
+    <string name="home_next_prayer">Keyingi namoz</string>
+    <string name="home_today">Bugungi jadval</string>
+    <string name="home_forbidden_title">Namoz taqiqlangan vaqtlar</string>
+    <string name="home_forbidden_note">Bu vaqtlarda namoz o\'qish taqiqlangan (taxminiy). Manbalar: Sahih Muslim 831, Buxoriy 581.</string>
+    <string name="home_dua_of_day">Kun duosi</string>
+    <string name="home_read_with_meaning">Ma\'nosi bilan o\'qing</string>
+    <string name="home_ramadan_banner">Ramazon keldi</string>
+    <string name="prayer_fajr">Bomdod</string>
+    <string name="prayer_sunrise">Quyosh chiqishi</string>
+    <string name="prayer_dhuhr">Peshin</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Shom</string>
+    <string name="prayer_isha">Xufton</string>
+    <string name="forbidden_sunrise">Quyosh chiqishi</string>
+    <string name="forbidden_zenith">Zenit (Zavol)</string>
+    <string name="forbidden_sunset">Quyosh botishi</string>
+    <string name="forbidden_active">Hozir taqiqlangan vaqt davom etmoqda</string>
+    <string name="notifications_title">Bildirishnomalar</string>
+    <string name="notifications_empty">Hozircha bildirishnomalar yo\'q</string>
+    <string name="notifications_in_app_note">Bu eslatmalar ilova ochiq turganda ilova ichida ko\'rinadi. Haqiqiy push-bildirishnomalar Android versiyasi bilan keladi.</string>
+    <string name="notifications_reminder_soon">Namoz eslatmasi yaqinlashmoqda</string>
+    <string name="widget_name">Noor Namoz vaqtlari</string>
+    <string name="error_network">Yuklab bo\'lmadi. Ulanishingizni tekshirib, qayta urining.</string>
+    <string name="error_no_key">Yordamchidan foydalanish uchun Sozlamalarda Gemini API kalitingizni qo\'shing.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">Islom kutubxonasi</string>
+    <string name="library_subtitle">Qur\'on, Hadis, Duo va Zikr</string>
+    <string name="library_quran">Qur\'on</string>
+    <string name="library_quran_desc">114 suraning barchasini arab tilida, bengalcha ma\'nosi bilan o\'qing</string>
+    <string name="library_hadith">Hadis</string>
+    <string name="library_hadith_desc">Sahih Buxoriy, Muslim va boshqalar</string>
+    <string name="library_dua">Duo va Azkorlar</string>
+    <string name="library_dua_desc">Ertalab, kechqurun va kundalik duolar</string>
+    <string name="library_tasbih">Tasbeh (Zikr)</string>
+    <string name="library_tasbih_desc">Zikr hisoblagich</string>
+    <string name="library_continue">O\'qishni davom ettirish</string>
+    <string name="library_continue_desc">%1$d-sura, %2$d-oyat</string>
+    <string name="library_continue_empty">Qur\'on o\'qishni boshlang</string>
+    <string name="library_bookmarks">Xatcho\'plar</string>
+    <string name="library_bookmarks_desc">Saqlangan oyatlar va eslatmalar</string>
+    <string name="library_khatm">Xatm jarayoni</string>
+    <string name="library_khatm_progress">114 suradan %1$d tasi o\'qildi</string>
+    <string name="library_khatm_complete">Xatm tugadi — Alhamdulillah!</string>
+    <string name="library_downloads">Oflayn yuklab olishlar</string>
+    <string name="library_downloads_desc">Ushbu qurilmada saqlangan suralar va audio</string>
+</resources>

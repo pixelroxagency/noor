@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+
+    <string name="settings_language">Language</string>
+    <string name="settings_language_note">The whole interface switches to this language. Arabic, Urdu, Persian and Pashto use a right-to-left layout.</string>
+    <string name="settings_rtl_note">Right-to-left language</string>
+
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_auto">Auto (system)</string>
+    <string name="settings_palette">Colour palette</string>
+    <string name="settings_palette_teal">Teal</string>
+    <string name="settings_palette_midnight">Midnight</string>
+    <string name="settings_palette_royal">Royal</string>
+    <string name="settings_palette_forest">Forest</string>
+    <string name="settings_palette_maroon">Maroon</string>
+    <string name="settings_font_size">Font size</string>
+    <string name="settings_font_small">Small</string>
+    <string name="settings_font_medium">Medium</string>
+    <string name="settings_font_large">Large</string>
+    <string name="settings_font_xl">Extra large</string>
+    <string name="settings_preview">Preview: বিসমিল্লাহির রহমানির রহিম — Bismillahir Rahmanir Rahim</string>
+    <string name="settings_preview_arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</string>
+
+    <string name="settings_prayer">Prayer settings</string>
+    <string name="settings_city">City</string>
+    <string name="settings_city_hint">e.g. Dhaka</string>
+    <string name="settings_method">Calculation method</string>
+    <string name="settings_method_karachi">Islamic Foundation Bangladesh (Karachi)</string>
+    <string name="settings_madhab">Madhab (Asr time)</string>
+    <string name="settings_madhab_hanafi">Hanafi</string>
+    <string name="settings_madhab_shafii">Shafi\'i</string>
+    <string name="settings_madhab_ahlehadith">Ahl-e-Hadith</string>
+    <string name="settings_madhab_hanafi_desc">Asr begins when the shadow is twice the object\'s length (later Asr). Only Asr changes — Fajr, Dhuhr, Maghrib and Isha stay the same.</string>
+    <string name="settings_madhab_shafii_desc">Asr begins when the shadow equals the object\'s length (earlier Asr). Only Asr changes — Fajr, Dhuhr, Maghrib and Isha stay the same.</string>
+    <string name="settings_madhab_ahlehadith_desc">Standard calculation — same Asr as Shafi\'i (shadow equals the object). Only Asr changes — Fajr, Dhuhr, Maghrib and Isha stay the same.</string>
+    <string name="settings_madhab_updates_note">The new Asr time updates Home, the daily schedule and the monthly calendar together.</string>
+
+    <string name="settings_location">Location</string>
+    <string name="settings_gps">Use GPS location</string>
+    <string name="settings_gps_desc">Prayer times follow your phone\'s GPS position instead of the saved city.</string>
+    <string name="settings_gps_permission">Location permission is needed to use GPS.</string>
+    <string name="settings_gps_updating">Updating location…</string>
+    <string name="settings_gps_current">Current location</string>
+
+    <string name="settings_notifications">Notifications &amp; azan</string>
+    <string name="settings_notify_minutes">Remind me before prayer</string>
+    <string name="settings_notify_minutes_format">%1$d minutes before</string>
+    <string name="settings_adhan">Azan sound</string>
+    <string name="settings_adhan_voice">Azan voice</string>
+    <string name="settings_adhan_voice_format">Voice %1$d</string>
+    <string name="settings_adhan_preview">Preview</string>
+    <string name="settings_adhan_preview_error">Could not play the preview. Check your connection.</string>
+    <string name="settings_fajr_alarm">Fajr smart alarm</string>
+    <string name="settings_fajr_alarm_format">%1$d minutes before Fajr</string>
+    <string name="settings_fajr_alarm_off">Off</string>
+
+    <string name="settings_reading">Reading</string>
+    <string name="settings_numerals">Numbers</string>
+    <string name="settings_numerals_bengali">Bengali digits (১২৩)</string>
+    <string name="settings_numerals_latin">Latin digits (123)</string>
+
+    <string name="settings_ai">AI assistant</string>
+    <string name="settings_gemini_key">Gemini API key</string>
+    <string name="settings_gemini_key_hint">Paste your free key from Google AI Studio</string>
+    <string name="settings_gemini_key_note">The key stays on this device only and is used only for the Islamic AI assistant.</string>
+
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_sources">Prayer times: Aladhan API. Quran: AlQuran Cloud. Hadith: open hadith dataset. Mosques and halal food: OpenStreetMap (Overpass).</string>
+</resources>

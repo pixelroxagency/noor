@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Noor</string>
+    <string name="back">Kembali</string>
+    <string name="retry">Cuba lagi</string>
+    <string name="loading">Memuat…</string>
+    <string name="cancel">Batal</string>
+    <string name="save">Simpan</string>
+    <string name="delete">Padam</string>
+    <string name="download">Muat turun</string>
+    <string name="downloaded">Dimuat turun</string>
+    <string name="search">Cari</string>
+    <string name="settings">Tetapan</string>
+    <string name="nav_home">Utama</string>
+    <string name="nav_library">Perpustakaan Islam</string>
+    <string name="nav_others">Lain-lain</string>
+    <string name="nav_settings">Tetapan</string>
+    <string name="home_greeting">Assalamu Alaikum</string>
+    <string name="home_next_prayer">Solat seterusnya</string>
+    <string name="home_today">Jadual hari ini</string>
+    <string name="home_forbidden_title">Waktu solat yang dilarang</string>
+    <string name="home_forbidden_note">Solat dilarang pada waktu-waktu ini (anggaran). Rujukan: Sahih Muslim 831, Bukhari 581.</string>
+    <string name="home_dua_of_day">Doa Hari Ini</string>
+    <string name="home_read_with_meaning">Baca dengan maksudnya</string>
+    <string name="home_ramadan_banner">Ramadan telah tiba</string>
+    <string name="prayer_fajr">Subuh</string>
+    <string name="prayer_sunrise">Matahari terbit</string>
+    <string name="prayer_dhuhr">Zuhur</string>
+    <string name="prayer_asr">Asar</string>
+    <string name="prayer_maghrib">Magrib</string>
+    <string name="prayer_isha">Isya</string>
+    <string name="forbidden_sunrise">Matahari terbit</string>
+    <string name="forbidden_zenith">Zenit (Zawal)</string>
+    <string name="forbidden_sunset">Matahari terbenam</string>
+    <string name="forbidden_active">Waktu terlarang sedang berjalan</string>
+    <string name="notifications_title">Pemberitahuan</string>
+    <string name="notifications_empty">Tiada pemberitahuan lagi</string>
+    <string name="notifications_in_app_note">Peringatan ini muncul di dalam aplikasi semasa aplikasi dibuka. Pemberitahuan push sebenar akan hadir dengan versi Android.</string>
+    <string name="notifications_reminder_soon">Peringatan solat akan tiba tidak lama lagi</string>
+    <string name="widget_name">Noor Waktu Solat</string>
+    <string name="error_network">Tidak dapat dimuat. Semak sambungan anda dan cuba lagi.</string>
+    <string name="error_no_key">Tambah kunci API Gemini anda dalam Tetapan untuk menggunakan pembantu.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasbih_title">Tasbiix</string>
+    <string name="tasbih_subtitle">Dikri</string>
+    <string name="tasbih_today_total">Wadarta maanta</string>
+    <string name="tasbih_tap_to_count">Taabo si aad u tiriso</string>
+    <string name="tasbih_count">%1$d</string>
+    <string name="tasbih_target">Bartilmaameed %1$d</string>
+    <string name="tasbih_reset">Dib u dejiso</string>
+    <string name="tasbih_reset_all">Dib u dejiso dhammaan</string>
+    <string name="tasbih_target_reached">Bartilmaameedkii waa la gaadhay — Alhamdulillah!</string>
+    <string name="tasbih_all_counts">Dhammaan dikriyada maanta</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_title">Doa &amp; Zikir</string>
+    <string name="dua_category_all">Semua</string>
+    <string name="dua_category_morning">Pagi</string>
+    <string name="dua_category_evening">Sore</string>
+    <string name="dua_category_quran">Doa dari Al-Quran</string>
+    <string name="dua_category_daily">Harian</string>
+    <string name="dua_category_favourites">Favorit</string>
+    <string name="dua_repeat">Ulangi %1$d×</string>
+    <string name="dua_source">Sumber: %1$s</string>
+    <string name="dua_meaning">Arti</string>
+    <string name="dua_favourite">Favorit</string>
+    <string name="dua_remove_favourite">Hapus dari favorit</string>
+    <string name="dua_no_favourites">Belum ada doa favorit. Ketuk hati pada doa untuk menyimpannya di sini.</string>
+    <string name="dua_empty_category">Tidak ada doa dalam kategori ini.</string>
+</resources>

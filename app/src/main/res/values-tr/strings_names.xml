@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="names_title">Allah\'ın 99 İsmi</string>
+    <string name="names_subtitle">Esmaü\'l-Hüsna</string>
+    <string name="names_search_hint">İsim veya anlamla arayın</string>
+    <string name="names_listen">Telaffuzu dinleyin</string>
+    <string name="names_number">%1$d</string>
+    <string name="names_loading">99 İsim yükleniyor…</string>
+    <string name="names_empty">Aramanızla eşleşen isim yok.</string>
+    <string name="names_tts_note">Telaffuz, Names API ses sağlamadığı için cihazınız tarafından Arapça olarak seslendirilir (Metin-Konuşma).</string>
+    <string name="names_tts_unavailable">Bu cihazda Arapça ses yok, bu yüzden telaffuz sesi çalınamıyor.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">Assistante IA islamique</string>
+    <string name="assistant_welcome">Assalamu Alaikum ! Posez n\'importe quelle question islamique en bengali — je répondrai avec des références du Coran et des Hadiths.</string>
+    <string name="assistant_hint">Posez une question en bengali…</string>
+    <string name="assistant_send">Envoyer</string>
+    <string name="assistant_thinking">Réflexion…</string>
+    <string name="assistant_disclaimer">Les réponses sont générées par l\'IA et peuvent contenir des erreurs. Pour les fatwas et les questions importantes, veuillez consulter un savant qualifié.</string>
+    <string name="assistant_no_key">Ajoutez votre clé API Gemini gratuite dans les Paramètres pour utiliser l\'assistant.</string>
+    <string name="assistant_no_key_button">Ouvrir les Paramètres</string>
+    <string name="assistant_error">Impossible d\'obtenir une réponse. Vérifiez votre connexion et votre clé API, puis réessayez.</string>
+    <string name="assistant_you">Vous</string>
+    <string name="assistant_ai">Assistante Noor</string>
+</resources>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="others_title">Others</string>
+    <string name="others_subtitle">Tools, guides and services</string>
+
+    <string name="others_timetable">Monthly Timetable</string>
+    <string name="others_timetable_desc">Full month of prayer times</string>
+    <string name="others_qibla">Qibla Compass</string>
+    <string name="others_qibla_desc">Direction to the Kaaba</string>
+    <string name="others_hijri">Hijri Calendar</string>
+    <string name="others_hijri_desc">Islamic month view</string>
+    <string name="others_tasbih">Tasbih</string>
+    <string name="others_tasbih_desc">Dhikr counter</string>
+    <string name="others_tracker">Prayer Tracker</string>
+    <string name="others_tracker_desc">Daily prayers and streak</string>
+    <string name="others_qaza">Qaza Ledger</string>
+    <string name="others_qaza_desc">Missed prayers to make up</string>
+    <string name="others_zakat">Zakat Calculator</string>
+    <string name="others_zakat_desc">2.5% of net assets</string>
+    <string name="others_mosques">Nearby Mosques</string>
+    <string name="others_mosques_desc">Mosques around you</string>
+    <string name="others_halal">Halal Food</string>
+    <string name="others_halal_desc">Halal restaurants and shops</string>
+    <string name="others_ramadan">Ramadan Mode</string>
+    <string name="others_ramadan_desc">Sehri, iftar and fasting tracker</string>
+    <string name="others_names">99 Names of Allah</string>
+    <string name="others_names_desc">Asma ul-Husna with meaning</string>
+    <string name="others_hajj">Hajj &amp; Umrah Guide</string>
+    <string name="others_hajj_desc">Step-by-step rites</string>
+    <string name="others_makkah">Makkah Live</string>
+    <string name="others_makkah_desc">Live from the Haramain</string>
+    <string name="others_learn">Learn to Pray</string>
+    <string name="others_learn_desc">Step-by-step prayer guide</string>
+    <string name="others_assistant">Islamic AI Assistant</string>
+    <string name="others_assistant_desc">Ask questions in Bangla</string>
+    <string name="others_widget">Widget Preview</string>
+    <string name="others_widget_desc">Home-screen prayer widget</string>
+
+    <!-- Monthly timetable -->
+    <string name="timetable_title">Monthly Timetable</string>
+    <string name="timetable_today">Today</string>
+    <string name="timetable_no_data">No timetable for this month.</string>
+    <string name="timetable_day">Day</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">Qibla Compass</string>
+    <string name="qibla_degrees">%1$s° from North</string>
+    <string name="qibla_direction">%1$s</string>
+    <string name="qibla_note">Point your phone flat and turn until the Kaaba marker is at the top. Compass accuracy depends on your phone sensors — verify on a real phone and calibrate by moving it in a figure-8.</string>
+    <string name="qibla_no_sensor">No compass sensor on this device.</string>
+    <string name="qibla_kaaba">Kaaba</string>
+    <string name="qibla_your_location">Your location: %1$s, %2$s</string>
+
+    <!-- Hijri calendar -->
+    <string name="hijri_title">Hijri Calendar</string>
+    <string name="hijri_no_data">No Hijri dates for this month.</string>
+    <string name="hijri_year_format">%1$s %2$d AH</string>
+
+    <!-- Zakat -->
+    <string name="zakat_title">Zakat Calculator</string>
+    <string name="zakat_cash">Cash and bank balance</string>
+    <string name="zakat_gold_grams">Gold owned (grams)</string>
+    <string name="zakat_silver_grams">Silver owned (grams)</string>
+    <string name="zakat_gold_price">Gold price per gram</string>
+    <string name="zakat_silver_price">Silver price per gram</string>
+    <string name="zakat_calculate">Calculate</string>
+    <string name="zakat_nisab">Nisab threshold: %1$s</string>
+    <string name="zakat_total_assets">Total net assets: %1$s</string>
+    <string name="zakat_due">Zakat due (2.5%): %1$s</string>
+    <string name="zakat_below_nisab">Your assets are below the nisab, so no zakat is due.</string>
+    <string name="zakat_save">Save to history</string>
+    <string name="zakat_saved">Saved to history.</string>
+    <string name="zakat_history">History</string>
+    <string name="zakat_history_empty">No zakat calculations saved yet.</string>
+    <string name="zakat_price_note">Enter today\'s gold and silver price per gram yourself — no live price is fetched.</string>
+    <string name="zakat_nisab_note">Nisab: 87.48 g of gold or 612.36 g of silver (the lower value is used).</string>
+    <string name="zakat_record_date">%1$s</string>
+
+    <!-- Mosques -->
+    <string name="mosques_title">Nearby Mosques</string>
+    <string name="mosques_empty">No mosques found within 5 km. Try again from a different location.</string>
+    <string name="mosques_directions">Directions</string>
+    <string name="mosques_source_note">Live list from OpenStreetMap (Overpass). The web app verified 25 real Dhaka mosques from this source.</string>
+    <string name="mosques_distance_km">%1$s km</string>
+    <string name="mosques_distance_m">%1$s m</string>
+
+    <!-- Halal food -->
+    <string name="halal_title">Halal Food Nearby</string>
+    <string name="halal_empty">No halal places found within 5 km.</string>
+    <string name="halal_source_note">Live list from OpenStreetMap (Overpass). The lookup can be slow — please retry if it fails.</string>
+    <string name="halal_unknown_kind">Food place</string>
+
+    <!-- Ramadan -->
+    <string name="ramadan_title">Ramadan Mode</string>
+    <string name="ramadan_sehri">Sehri ends (Fajr)</string>
+    <string name="ramadan_iftar">Iftar (Maghrib)</string>
+    <string name="ramadan_next_sehri">Sehri in %1$s</string>
+    <string name="ramadan_next_iftar">Iftar in %1$s</string>
+    <string name="ramadan_fasted">Fasted</string>
+    <string name="ramadan_missed">Missed</string>
+    <string name="ramadan_not_ramadan">It is not Ramadan now — the countdown below is approximate.</string>
+    <string name="ramadan_tracker_title">Fasting tracker</string>
+    <string name="ramadan_tracker_note">Tap a day to mark it fasted or missed. Saved on this device.</string>
+
+    <!-- Hajj -->
+    <string name="hajj_title">Hajj &amp; Umrah Guide</string>
+    <string name="hajj_steps_title">Hajj steps</string>
+    <string name="hajj_umrah_title">Umrah steps</string>
+    <string name="hajj_note">This is a short guide only. Learn the full rites from a qualified scholar before travelling.</string>
+
+    <!-- Makkah Live -->
+    <string name="makkah_title">Makkah Live</string>
+    <string name="makkah_tab">Makkah</string>
+    <string name="makkah_madinah_tab">Madinah</string>
+    <string name="makkah_tap_to_load">Tap to load the live stream</string>
+    <string name="makkah_open_browser">Open in browser instead</string>
+    <string name="makkah_verify_note">Live playback must be verified on a real phone. If the stream does not load here, use the browser link (meccamadinahconnect.com/live).</string>
+
+    <!-- Learn to pray -->
+    <string name="learn_title">Learn to Pray</string>
+    <string name="learn_hanafi_note">Step-by-step guide following the Hanafi method.</string>
+    <string name="learn_fatiha">Surah Al-Fatihah — listen and learn</string>
+    <string name="learn_play_fatiha">Play Al-Fatihah</string>
+    <string name="learn_pause">Pause</string>
+    <string name="learn_resume">Resume</string>
+    <string name="learn_step">Step %1$d</string>
+    <string name="learn_images_note">Posture illustrations are not included yet — Boss can supply images and they will be added to each step.</string>
+    <string name="learn_audio_error">Could not play the audio. Check your connection.</string>
+</resources>

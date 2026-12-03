@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">Laburare na Musulunci</string>
+    <string name="library_subtitle">Alƙur\'ani, Hadisi, Addu\'a da Zikiri</string>
+    <string name="library_quran">Alƙur\'ani</string>
+    <string name="library_quran_desc">Karanta dukkan surori 114 a Larabci da ma\'anar Bangla</string>
+    <string name="library_hadith">Hadisi</string>
+    <string name="library_hadith_desc">Sahih Bukhari, Muslim da sauransu</string>
+    <string name="library_dua">Addu\'a da Azkar</string>
+    <string name="library_dua_desc">Addu\'o\'in safe, yamma da na yau da kullum</string>
+    <string name="library_tasbih">Tasbihi (Zikiri)</string>
+    <string name="library_tasbih_desc">Ƙirgar zikiri</string>
+    <string name="library_continue">Ci gaba da karatu</string>
+    <string name="library_continue_desc">Sura %1$d, Aya %2$d</string>
+    <string name="library_continue_empty">Fara karatun Alƙur\'ani</string>
+    <string name="library_bookmarks">Alamomi</string>
+    <string name="library_bookmarks_desc">Ayoyin da aka ajiye da bayanan kula</string>
+    <string name="library_khatm">Ci gaban khatma</string>
+    <string name="library_khatm_progress">An karanta surori %1$d cikin 114</string>
+    <string name="library_khatm_complete">An kammala khatma — Alhamdulillah!</string>
+    <string name="library_downloads">Abubuwan da aka sauke don karatu ba tare da intanet ba</string>
+    <string name="library_downloads_desc">Surori da sauti da aka ajiye a wannan wayar</string>
+</resources>

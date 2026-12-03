@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_title">दुआ और अज़्कार</string>
+    <string name="dua_category_all">सभी</string>
+    <string name="dua_category_morning">सुबह</string>
+    <string name="dua_category_evening">शाम</string>
+    <string name="dua_category_quran">क़ुरआनी दुआएँ</string>
+    <string name="dua_category_daily">दैनिक</string>
+    <string name="dua_category_favourites">पसंदीदा</string>
+    <string name="dua_repeat">%1$d× दोहराएँ</string>
+    <string name="dua_source">स्रोत: %1$s</string>
+    <string name="dua_meaning">अर्थ</string>
+    <string name="dua_favourite">पसंदीदा</string>
+    <string name="dua_remove_favourite">पसंदीदा से हटाएँ</string>
+    <string name="dua_no_favourites">अभी कोई पसंदीदा दुआ नहीं है। दुआ पर दिल दबाकर यहाँ सहेजें।</string>
+    <string name="dua_empty_category">इस श्रेणी में कोई दुआ नहीं है।</string>
+</resources>

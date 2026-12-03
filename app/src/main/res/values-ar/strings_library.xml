@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">المكتبة الإسلامية</string>
+    <string name="library_subtitle">القرآن والحديث والدعاء والذكر</string>
+    <string name="library_quran">القرآن</string>
+    <string name="library_quran_desc">اقرأ جميع السور الـ114 بالعربية مع المعنى بالبنغالية</string>
+    <string name="library_hadith">الحديث</string>
+    <string name="library_hadith_desc">صحيح البخاري ومسلم وغيرهما</string>
+    <string name="library_dua">الأدعية والأذكار</string>
+    <string name="library_dua_desc">أدعية الصباح والمساء واليومية</string>
+    <string name="library_tasbih">التسبيح (الذكر)</string>
+    <string name="library_tasbih_desc">عدّاد الذكر</string>
+    <string name="library_continue">متابعة القراءة</string>
+    <string name="library_continue_desc">السورة %1$d، الآية %2$d</string>
+    <string name="library_continue_empty">ابدأ قراءة القرآن</string>
+    <string name="library_bookmarks">الإشارات المرجعية</string>
+    <string name="library_bookmarks_desc">الآيات والملاحظات المحفوظة</string>
+    <string name="library_khatm">تقدم الختمة</string>
+    <string name="library_khatm_progress">%1$d من 114 سورة قُرئت</string>
+    <string name="library_khatm_complete">اكتملت الختمة — الحمد لله!</string>
+    <string name="library_downloads">التنزيلات دون اتصال</string>
+    <string name="library_downloads_desc">السور والصوت المحفوظة على هذا الجهاز</string>
+</resources>

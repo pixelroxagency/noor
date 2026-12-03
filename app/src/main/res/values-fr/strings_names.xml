@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="names_title">Les 99 Noms d\'Allah</string>
+    <string name="names_subtitle">Asma al-Husna</string>
+    <string name="names_search_hint">Rechercher par nom ou par sens</string>
+    <string name="names_listen">Écouter la prononciation</string>
+    <string name="names_number">%1$d</string>
+    <string name="names_loading">Chargement des 99 Noms…</string>
+    <string name="names_empty">Aucun nom ne correspond à votre recherche.</string>
+    <string name="names_tts_note">La prononciation est lue par votre appareil en arabe (synthèse vocale), car l\'API des Noms ne fournit pas d\'audio.</string>
+    <string name="names_tts_unavailable">La voix arabe n\'est pas disponible sur cet appareil, l\'audio de prononciation ne peut donc pas être lu.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_title">Dua &amp; Adhkar</string>
+    <string name="dua_category_all">All</string>
+    <string name="dua_category_morning">Morning</string>
+    <string name="dua_category_evening">Evening</string>
+    <string name="dua_category_quran">Quranic Duas</string>
+    <string name="dua_category_daily">Daily</string>
+    <string name="dua_category_favourites">Favourites</string>
+    <string name="dua_repeat">Repeat %1$d×</string>
+    <string name="dua_source">Source: %1$s</string>
+    <string name="dua_meaning">Meaning</string>
+    <string name="dua_favourite">Favourite</string>
+    <string name="dua_remove_favourite">Remove from favourites</string>
+    <string name="dua_no_favourites">No favourite duas yet. Tap the heart on a dua to save it here.</string>
+    <string name="dua_empty_category">No duas in this category.</string>
+</resources>

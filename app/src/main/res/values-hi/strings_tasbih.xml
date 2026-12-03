@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasbih_title">तस्बीह</string>
+    <string name="tasbih_subtitle">ज़िक्र</string>
+    <string name="tasbih_today_total">आज का कुल</string>
+    <string name="tasbih_tap_to_count">गिनने के लिए टैप करें</string>
+    <string name="tasbih_count">%1$d</string>
+    <string name="tasbih_target">लक्ष्य %1$d</string>
+    <string name="tasbih_reset">रीसेट करें</string>
+    <string name="tasbih_reset_all">सब रीसेट करें</string>
+    <string name="tasbih_target_reached">लक्ष्य पूरा हुआ — अल्हम्दुलिल्लाह!</string>
+    <string name="tasbih_all_counts">आज के सभी ज़िक्र</string>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Noor</string>
+    <string name="back">Retour</string>
+    <string name="retry">Réessayer</string>
+    <string name="loading">Chargement…</string>
+    <string name="cancel">Annuler</string>
+    <string name="save">Enregistrer</string>
+    <string name="delete">Supprimer</string>
+    <string name="download">Télécharger</string>
+    <string name="downloaded">Téléchargé</string>
+    <string name="search">Rechercher</string>
+    <string name="settings">Paramètres</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_library">Bibliothèque islamique</string>
+    <string name="nav_others">Autres</string>
+    <string name="nav_settings">Paramètres</string>
+    <string name="home_greeting">Assalamu Alaikum</string>
+    <string name="home_next_prayer">Prochaine prière</string>
+    <string name="home_today">Horaires du jour</string>
+    <string name="home_forbidden_title">Moments où la prière est interdite</string>
+    <string name="home_forbidden_note">La prière est interdite pendant ces moments (approximatif). Références : Sahih Muslim 831, Bukhari 581.</string>
+    <string name="home_dua_of_day">Dou\'a du jour</string>
+    <string name="home_read_with_meaning">Lire avec le sens</string>
+    <string name="home_ramadan_banner">Le Ramadan est là</string>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Lever du soleil</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="forbidden_sunrise">Lever du soleil</string>
+    <string name="forbidden_zenith">Zénith (Zawal)</string>
+    <string name="forbidden_sunset">Coucher du soleil</string>
+    <string name="forbidden_active">Un moment interdit est en cours</string>
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_empty">Aucune notification pour le moment</string>
+    <string name="notifications_in_app_note">Ces rappels apparaissent dans l\'application tant qu\'elle est ouverte. Les vraies notifications push arriveront avec la version Android.</string>
+    <string name="notifications_reminder_soon">Un rappel de prière est imminent</string>
+    <string name="widget_name">Noor — Horaires de prière</string>
+    <string name="error_network">Impossible de charger. Vérifiez votre connexion et réessayez.</string>
+    <string name="error_no_key">Ajoutez votre clé API Gemini dans les Paramètres pour utiliser l\'assistant.</string>
+</resources>

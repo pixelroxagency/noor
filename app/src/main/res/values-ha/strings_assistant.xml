@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">Mataimakin AI na Musulunci</string>
+    <string name="assistant_welcome">Assalamu Alaikum! Yi kowace tambaya ta Musulunci a cikin Bangla — zan amsa da nassoshi daga Alƙur\'ani da Hadisi.</string>
+    <string name="assistant_hint">Yi tambaya a cikin Bangla…</string>
+    <string name="assistant_send">Aika</string>
+    <string name="assistant_thinking">Ana tunani…</string>
+    <string name="assistant_disclaimer">Amsoshin AI ne ya samar da su kuma suna iya ƙunsar kuskure. Don fatawa da muhimman al\'amura, ka tuntuɓi malami mai cancanta.</string>
+    <string name="assistant_no_key">Ƙara maɓallin API na Gemini kyauta a cikin Saituna don amfani da mataimaki.</string>
+    <string name="assistant_no_key_button">Buɗe Saituna</string>
+    <string name="assistant_error">Ba a iya samun amsa ba. Duba haɗinka da maɓallin API, sannan a sake gwadawa.</string>
+    <string name="assistant_you">Kai</string>
+    <string name="assistant_ai">Mataimakin Noor</string>
+</resources>

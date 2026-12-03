@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">इस्लामिक AI असिस्टेंट</string>
+    <string name="assistant_welcome">अस्सलामु अलैकुम! बंगाली में कोई भी इस्लामी प्रश्न पूछें — मैं क़ुरआन और हदीस के संदर्भ सहित उत्तर दूँगा।</string>
+    <string name="assistant_hint">बंगाली में प्रश्न पूछें…</string>
+    <string name="assistant_send">भेजें</string>
+    <string name="assistant_thinking">सोच रहा है…</string>
+    <string name="assistant_disclaimer">उत्तर AI द्वारा बनाए जाते हैं और उनमें गलतियाँ हो सकती हैं। धार्मिक फ़तवे और महत्वपूर्ण मामलों के लिए कृपया किसी योग्य आलिम से पूछें।</string>
+    <string name="assistant_no_key">असिस्टेंट का उपयोग करने के लिए सेटिंग्स में अपनी मुफ़्त Gemini API कुंजी जोड़ें।</string>
+    <string name="assistant_no_key_button">सेटिंग्स खोलें</string>
+    <string name="assistant_error">उत्तर नहीं मिल सका। अपना कनेक्शन और API कुंजी जाँचें, फिर पुनः प्रयास करें।</string>
+    <string name="assistant_you">आप</string>
+    <string name="assistant_ai">नूर असिस्टेंट</string>
+</resources>

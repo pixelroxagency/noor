@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="names_title">د الله 99 نومونه</string>
+    <string name="names_subtitle">اسماء الحسنی</string>
+    <string name="names_search_hint">د نوم یا معنی له مخې ولټوئ</string>
+    <string name="names_listen">تلفظ واورئ</string>
+    <string name="names_number">%1$d</string>
+    <string name="names_loading">99 نومونه بارېږي…</string>
+    <string name="names_empty">ستاسو له لټون سره هېڅ نوم برابر نه شو.</string>
+    <string name="names_tts_note">تلفظ ستاسو پر وسیله په عربي ژبه ویل کېږي (متن په وینا بدلېږي)، ځکه چې د نومونو API غږ نه لري.</string>
+    <string name="names_tts_unavailable">عربي غږ په دې وسیله کې نشته، نو د تلفظ غږ نه شي غږېدلی.</string>
+</resources>

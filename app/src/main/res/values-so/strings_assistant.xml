@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">Kaaliyaha AI ee Islaamka</string>
+    <string name="assistant_welcome">Assalamu Alaikum! Weydii su\'aal Islaami ah oo kasta oo Bangla ah — waxaan ku jawaabi doonaa anigoo tixraacaya Qur\'aanka iyo Xadiiska.</string>
+    <string name="assistant_hint">Su\'aal ku weydii Bangla…</string>
+    <string name="assistant_send">Dir</string>
+    <string name="assistant_thinking">Waan ka fikirayaa…</string>
+    <string name="assistant_disclaimer">Jawaabaha waxaa soo saaray AI waxaana ku jiri kara khaladaad. Fatwooyinka iyo arrimaha muhiimka ah, fadlan la tasho culimo aqoon leh.</string>
+    <string name="assistant_no_key">Ku dar furahaaga API ee Gemini ee bilaashka ah ee Dejinta si aad u isticmaasho kaaliyaha.</string>
+    <string name="assistant_no_key_button">Fur Dejinta</string>
+    <string name="assistant_error">Jawaab lama helin. Hubi xidhiidhkaaga iyo furahaaga API, kadibna isku day mar kale.</string>
+    <string name="assistant_you">Adiga</string>
+    <string name="assistant_ai">Kaaliyaha Noor</string>
+</resources>

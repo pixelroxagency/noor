@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">Perpustakaan Islam</string>
+    <string name="library_subtitle">Al-Quran, Hadis, Doa dan Zikir</string>
+    <string name="library_quran">Al-Quran</string>
+    <string name="library_quran_desc">Baca semua 114 surah dalam bahasa Arab dengan arti Bengali</string>
+    <string name="library_hadith">Hadis</string>
+    <string name="library_hadith_desc">Sahih Bukhari, Muslim, dan lainnya</string>
+    <string name="library_dua">Doa &amp; Zikir</string>
+    <string name="library_dua_desc">Doa pagi, sore, dan harian</string>
+    <string name="library_tasbih">Tasbih (Zikir)</string>
+    <string name="library_tasbih_desc">Penghitung zikir</string>
+    <string name="library_continue">Lanjutkan membaca</string>
+    <string name="library_continue_desc">Surah %1$d, Ayat %2$d</string>
+    <string name="library_continue_empty">Mulai membaca Al-Quran</string>
+    <string name="library_bookmarks">Markah</string>
+    <string name="library_bookmarks_desc">Ayat dan catatan tersimpan</string>
+    <string name="library_khatm">Progres khatam</string>
+    <string name="library_khatm_progress">%1$d dari 114 surah dibaca</string>
+    <string name="library_khatm_complete">Khatam selesai — Alhamdulillah!</string>
+    <string name="library_downloads">Unduhan offline</string>
+    <string name="library_downloads_desc">Surah dan audio tersimpan di perangkat ini</string>
+</resources>

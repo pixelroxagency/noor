@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">نور</string>
+    <string name="back">واپس</string>
+    <string name="retry">دوبارہ کوشش کریں</string>
+    <string name="loading">لوڈ ہو رہا ہے…</string>
+    <string name="cancel">منسوخ کریں</string>
+    <string name="save">محفوظ کریں</string>
+    <string name="delete">حذف کریں</string>
+    <string name="download">ڈاؤن لوڈ</string>
+    <string name="downloaded">ڈاؤن لوڈ ہو گیا</string>
+    <string name="search">تلاش کریں</string>
+    <string name="settings">ترتیبات</string>
+    <string name="nav_home">ہوم</string>
+    <string name="nav_library">اسلامی لائبریری</string>
+    <string name="nav_others">دیگر</string>
+    <string name="nav_settings">ترتیبات</string>
+    <string name="home_greeting">السلام علیکم</string>
+    <string name="home_next_prayer">اگلی نماز</string>
+    <string name="home_today">آج کا نظام الاوقات</string>
+    <string name="home_forbidden_title">نماز کے ممنوعہ اوقات</string>
+    <string name="home_forbidden_note">ان اوقات میں نماز پڑھنا ممنوع ہے (تقریباً)۔ حوالہ: صحیح مسلم 831، بخاری 581۔</string>
+    <string name="home_dua_of_day">آج کی دعا</string>
+    <string name="home_read_with_meaning">معنی کے ساتھ پڑھیں</string>
+    <string name="home_ramadan_banner">رمضان آ گیا ہے</string>
+    <string name="prayer_fajr">فجر</string>
+    <string name="prayer_sunrise">طلوع آفتاب</string>
+    <string name="prayer_dhuhr">ظہر</string>
+    <string name="prayer_asr">عصر</string>
+    <string name="prayer_maghrib">مغرب</string>
+    <string name="prayer_isha">عشاء</string>
+    <string name="forbidden_sunrise">طلوع آفتاب</string>
+    <string name="forbidden_zenith">زوال (نصف النہار)</string>
+    <string name="forbidden_sunset">غروب آفتاب</string>
+    <string name="forbidden_active">ابھی ممنوعہ وقت چل رہا ہے</string>
+    <string name="notifications_title">اطلاعات</string>
+    <string name="notifications_empty">ابھی کوئی اطلاع نہیں</string>
+    <string name="notifications_in_app_note">یہ یاد دہانیاں ایپ کھلی ہونے پر ایپ کے اندر ظاہر ہوتی ہیں۔ فون پر اصل پش اطلاعات اینڈرائیڈ ورژن کے ساتھ آئیں گی۔</string>
+    <string name="notifications_reminder_soon">نماز کی یاد دہانی کا وقت قریب ہے</string>
+    <string name="widget_name">نور نماز کے اوقات</string>
+    <string name="error_network">لوڈ نہیں ہو سکا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="error_no_key">معاون استعمال کرنے کے لیے ترتیبات میں اپنی Gemini API کلید شامل کریں۔</string>
+</resources>

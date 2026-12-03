@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">ইসলামিক লাইব্রেরি</string>
+    <string name="library_subtitle">কুরআন, হাদিস, দোয়া ও জিকির</string>
+    <string name="library_quran">কুরআন</string>
+    <string name="library_quran_desc">বাংলা অর্থসহ আরবিতে সব ১১৪টি সূরা পড়ুন</string>
+    <string name="library_hadith">হাদিস</string>
+    <string name="library_hadith_desc">সহিহ বুখারি, মুসলিম ও আরও অনেক</string>
+    <string name="library_dua">দোয়া ও আজকার</string>
+    <string name="library_dua_desc">সকাল, সন্ধ্যা ও দৈনন্দিন দোয়া</string>
+    <string name="library_tasbih">তাসবিহ (জিকির)</string>
+    <string name="library_tasbih_desc">জিকির গণনাকারী</string>
+    <string name="library_continue">পড়া চালিয়ে যান</string>
+    <string name="library_continue_desc">সূরা %1$d, আয়াত %2$d</string>
+    <string name="library_continue_empty">কুরআন পড়া শুরু করুন</string>
+    <string name="library_bookmarks">বুকমার্ক</string>
+    <string name="library_bookmarks_desc">সংরক্ষিত আয়াত ও নোট</string>
+    <string name="library_khatm">খতমের অগ্রগতি</string>
+    <string name="library_khatm_progress">১১৪টি সূরার মধ্যে %1$dটি পড়া হয়েছে</string>
+    <string name="library_khatm_complete">খতম সম্পূর্ণ হয়েছে — আলহামদুলিল্লাহ!</string>
+    <string name="library_downloads">অফলাইন ডাউনলোড</string>
+    <string name="library_downloads_desc">এই ডিভাইসে সংরক্ষিত সূরা ও অডিও</string>
+</resources>

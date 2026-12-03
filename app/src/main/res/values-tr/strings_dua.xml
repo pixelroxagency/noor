@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dua_title">Dua ve Zikirler</string>
+    <string name="dua_category_all">Tümü</string>
+    <string name="dua_category_morning">Sabah</string>
+    <string name="dua_category_evening">Akşam</string>
+    <string name="dua_category_quran">Kur\'an Duaları</string>
+    <string name="dua_category_daily">Günlük</string>
+    <string name="dua_category_favourites">Favoriler</string>
+    <string name="dua_repeat">%1$d× tekrarla</string>
+    <string name="dua_source">Kaynak: %1$s</string>
+    <string name="dua_meaning">Anlamı</string>
+    <string name="dua_favourite">Favori</string>
+    <string name="dua_remove_favourite">Favorilerden çıkar</string>
+    <string name="dua_no_favourites">Henüz favori dua yok. Buraya kaydetmek için duadaki kalbe dokunun.</string>
+    <string name="dua_empty_category">Bu kategoride dua yok.</string>
+</resources>
