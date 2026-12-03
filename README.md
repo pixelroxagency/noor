@@ -1,19 +1,16 @@
 # Noor — Android App
 
-**নূর** — Islamic prayer app for Android, converted exactly (হুবহু) from the
-Noor web app. Kotlin + Jetpack Compose + Material 3, single module, package
-`io.pixelrox.noor`.
+**Noor** — Islamic prayer app for Android. Kotlin + Jetpack Compose +
+Material 3, single module, package `io.pixelrox.noor`.
 
-> **Status: source complete, NOT yet built.** No Gradle build has been run on
-> this machine (builds are blocked here by a system security check), and no
-> APK exists yet. The first build must happen in Android Studio — see below.
-> No code has been pushed anywhere; there is no GitHub repo yet (see
-> "Publishing to GitHub").
+> **Status: source complete, NOT yet built.** No Gradle build has been run
+> yet, and no APK exists. The first build must happen in Android Studio —
+> see below. Source code: https://github.com/pixelroxagency/noor
 
 ## Quick start — build the APK in Android Studio
 
-1. **Create the empty GitHub repo first** (see "Publishing to GitHub" below),
-   or just open this folder directly — the repo step is not needed to build.
+1. Clone the repo (`https://github.com/pixelroxagency/noor`), or just
+   open this folder directly.
 2. Open **Android Studio** (Hedgehog / Ladybug or newer) → **Open** →
    select the `noor-android` folder.
 3. Let Gradle sync (the Gradle wrapper — `gradlew`, Gradle 8.11.1 — is
@@ -26,7 +23,7 @@ Noor web app. Kotlin + Jetpack Compose + Material 3, single module, package
 
 Minimum SDK 26 (Android 8.0), target SDK 34. Version 1.0.0 (versionCode 1).
 
-## What is inside (mirrors the web app)
+## What is inside
 
 Footer has exactly **4 items** — Home, Islamic Library, Others, Settings.
 Home has **no menu shortcuts** — only Hijri date, next-prayer countdown,
@@ -51,7 +48,7 @@ Settings; RTL layout for Arabic, Urdu, Persian, Pashto. UI strings: 464 keys
 × 14 locales (6,496 entries, all validated). The 19 dua titles + meanings
 are translated in all 14 languages in `data/DuaData.kt`.
 
-### APIs used (same public APIs as the web app)
+### APIs used
 
 - Prayer times + 99 Names: **Aladhan** (`api.aladhan.com`) — method 1
   (Karachi, labelled "Islamic Foundation Bangladesh"); school 0 = standard
@@ -64,8 +61,7 @@ are translated in all 14 languages in `data/DuaData.kt`.
 - Mosques / halal food: **Overpass API** (OpenStreetMap).
 - AI assistant: **Google Gemini 1.5 Flash** — the user enters their own free
   API key in Settings (Google AI Studio). Without a key the assistant shows
-  a setup prompt. The web app's assistant runs server-side; on Android the
-  key lives on the device.
+  a setup prompt. The key lives on the device.
 
 ## Project structure
 
@@ -106,24 +102,11 @@ noor-android/
 
 64 Kotlin files (~12,100 lines), 154 strings files, 239 files total (audited 2026-12-03 for Google AI Studio compatibility).
 
-## Publishing to GitHub (Boss — your step)
+## Source code
 
-Muse cannot create GitHub repos. Please create the empty repo yourself:
-
-1. On github.com → **New repository** → name it (suggested: `noor-app` or
-   `noor-android`) → **Public or Private** as you like → **do NOT**
-   initialise with README/.gitignore (keep it empty).
-2. Then, from this folder on a machine with git:
-   ```bash
-   git init
-   git add .
-   git commit -m "Noor Android app v1.0.0 — initial source"
-   git branch -M main
-   git remote add origin https://github.com/<your-account>/<repo-name>.git
-   git push -u origin main
-   ```
-3. Open the repo in Android Studio (or clone it there) and build the APK
-   as above.
+The code lives at https://github.com/pixelroxagency/noor (branch `main`).
+Clone it and open the folder in Android Studio to build the APK (see
+"Quick start" above).
 
 Suggested package/application ID is `io.pixelrox.noor` — rename it in
 `app/build.gradle.kts` (`namespace` + `applicationId`) and the manifest
@@ -145,7 +128,7 @@ update. The Gradle wrapper (8.11.1) is included.
 1. Open [Google AI Studio → Build mode](https://aistudio.google.com/apps).
 2. In the platform picker select **Android**.
 3. Click **+ (Add files)** in the prompt box → **Import from GitHub** →
-   pick the `noor-app` / `noor-android` repo. The agent imports the
+   pick the `noor` repo. The agent imports the
    project, builds it, and opens the **browser emulator**.
 4. Iterate in the chat panel ("make the countdown bigger", "add a
    reciter", …) or edit code directly in the **Code** tab. Each change
@@ -188,8 +171,8 @@ the ZIP) after making changes elsewhere.
 
 ## Verify on first run (real phone needed)
 
-These were implemented from the web app's verified behaviour but could not
-be tested here (no build, no device). Check each on the phone:
+These could not be tested here (no build, no device). Check each on the
+phone:
 
 1. **First build** — watch the first `./gradlew assembleDebug` for compile
    errors (Compose/Material3/Media3/Glance API usage, the `TextToSpeech`
@@ -210,8 +193,7 @@ be tested here (no build, no device). Check each on the phone:
    (no ID was invented). Verify both play.
 6. **Word-by-word audio** — relative paths are prefixed with
    `https://verses.quran.com/`; verify against a live response.
-7. **Halal food lookup** — the Overpass query was once slow/erroring in the
-   web app; the screen has a retry button.
+7. **Halal food lookup** — the Overpass query can be slow; the screen has a retry button.
 8. **Tafsir coverage** — Bengali Fathul Majid text for every ayah is
    unverified live (fallback to English Ibn Kathir is wired in).
 9. **Hadith CDN coverage** — whether every number in each book exists on
@@ -220,24 +202,20 @@ be tested here (no build, no device). Check each on the phone:
     refreshes on update (it cannot tick every second — the in-app preview
     does).
 
-## Known differences from the web app
+## Notes
 
-- **Real push / background azan is now possible** (exact alarms +
-  foreground audio) — the web app could only remind while open. The
-  "in-app-only" wording is kept only where it still applies (widget
-  countdown freshness).
-- **AI assistant needs the user's own Gemini API key** (in-app setting);
-  the web app's assistant ran server-side.
+- **Real push / background azan is supported** (exact alarms +
+  foreground audio). The "in-app-only" wording is kept only where it
+  still applies (widget countdown freshness).
+- **AI assistant needs the user's own Gemini API key** (in-app setting).
 - **99 Names audio uses Android TextToSpeech (Arabic)** — the Aladhan
   endpoint carries no audio URL and no reliable per-name audio CDN was
   found; if no Arabic TTS voice is installed the play button explains so.
 - **Learn-to-pray has no posture photos** — numbered step cards with
-  icons; the web app's 4 generated posture images were not copied. Add
-  images per step if Boss supplies them.
-- **Dua content recreated** — the 19 duas (titles/meanings in 14
-  languages) were written from the standard duas; the exact web-app dua
-  list was not copied (source not accessible to this conversion). Verify
-  the list against the web app before release.
+  icons. Add images per step if available.
+- **Dua content** — the 19 duas (titles/meanings in 14 languages) were
+  written from the standard duas; a scholar review is recommended before
+  release.
 - **Translations are agent-produced, not native-reviewed** — especially
   Hausa, Uzbek, Pashto and Somali religious vocabulary, and the dua
   translations. A native-speaker / scholar review pass is recommended
@@ -252,4 +230,4 @@ be tested here (no build, no device). Check each on the phone:
   is needed. To restore the classic placeholder, re-create
   `res/layout/widget_preview.xml` and re-add `previewLayout` /
   `initialLayout` in `res/xml/noor_widget_info.xml`.
-- **Widget is real now** (Glance) instead of the web app's live preview.
+- **Widget is real** (Glance).
